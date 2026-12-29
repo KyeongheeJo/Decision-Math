@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>언제 멈출 것인가</title>
+<title>4장 언제 멈출 것인가: 최적정지 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,10 +61,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>언제 멈출 것인가</h1>
-<p class="lede">『선택의 수학』 4장의 실험대입니다. 지원자를 한 명씩 만나며 직접 골라 보고, 지원자가 셋일 때 여섯 가지 순서를 하나하나 세어 본 뒤, 관찰에 쓰는 몫을 바꿔 가며 37퍼센트를 찾아봅니다.</p>
+<h1>4장 · 언제 멈출 것인가: 최적정지</h1>
+<p class="lede">『선택과 의사결정의 수학』 4장의 실험대입니다. 지원자를 한 명씩 만나며 직접 골라 보고, 지원자가 셋일 때 여섯 가지 순서를 하나하나 세어 본 뒤, 관찰에 쓰는 몫을 바꿔 가며 37퍼센트를 찾아봅니다.</p>
 
-<h2 class="sec">실험 1 · 직접 면접해 보기</h2>
+<h2 class="sec">실험 1 · 직접 면접해 보기 <small>(4.2–4.3절 · 그림 4-1, 예제 4-2)</small></h2>
 <p class="lede">지원자가 무작위 순서로 한 명씩 들어옵니다. 여러분이 아는 것은 그 사람이 지금까지 본 사람들 가운데 몇 등인지뿐입니다. 뽑으면 거기서 끝, 보내면 다시 부를 수 없습니다. 진짜 1등을 뽑으면 성공입니다.</p>
 <div class="two">
   <div class="card">
@@ -81,12 +81,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 2 · 지원자가 셋일 때 (그림 8)</h2>
+<h2 class="sec">실험 2 · 지원자가 셋일 때 <small>(4.2절 · 예제 4-1, 연습문제 5)</small></h2>
 <p class="lede">실력 1, 2, 3등인 세 사람이 들어오는 순서는 여섯 가지입니다. 앞에서 몇 명을 일부러 보낼지 고르면, 여섯 순서마다 누구를 뽑게 되는지 표시합니다.</p>
 <div class="btns" role="group" aria-label="앞에서 보낼 사람 수"><button data-k="0">아무도 보내지 않기 (첫 사람 뽑기)</button><button data-k="1" class="on">첫 사람은 보내기</button><button data-k="2">둘을 보내기</button></div>
 <div class="card" style="margin-top:12px"><table class="perm" id="perm"></table><div class="status" id="st2" aria-live="polite"></div></div>
 
-<h2 class="sec">실험 3 · 마법의 숫자, 37퍼센트 (그림 10)</h2>
+<h2 class="sec">실험 3 · 마법의 숫자, 37퍼센트 <small>(4.2절 · 그림 4-2, 4.4절 만족화, 연습문제 7)</small></h2>
 <p class="lede">지원자 수를 정하면, 앞에서 보내는 몫에 따라 진짜 1등을 뽑을 확률이 어떻게 달라지는지 곡선으로 그립니다. 점은 그 전략으로 실제로 수천 번 뽑아 본 결과입니다.</p>
 <div class="two">
   <div class="card"><div class="chart"><svg id="ch" role="img" aria-label="관찰 비율에 따른 성공 확률"></svg></div></div>
