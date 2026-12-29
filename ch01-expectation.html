@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>불확실한 것에 값을 매기다</title>
+<title>1장 기댓값과 합리적 선택 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,10 +59,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <body>
 <a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>불확실한 것에 값을 매기다</h1>
-<p class="lede">『선택의 수학』 1장의 실험대입니다. 중간에 멈춘 승부의 판돈을 어떻게 나눌지, 기댓값이 왜 분포의 무게중심인지, 그리고 기댓값이 무한대인 게임이 실제로는 왜 몇 원짜리로 느껴지는지 직접 확인합니다.</p>
+<h1>1장 · 기댓값과 합리적 선택</h1>
+<p class="lede">『선택과 의사결정의 수학』 1장의 실험대입니다. 중간에 멈춘 승부의 판돈을 어떻게 나눌지, 기댓값이 왜 분포의 무게중심인지, 그리고 기댓값이 무한대인 게임이 실제로는 왜 몇 원짜리로 느껴지는지 직접 확인합니다.</p>
 
-<h2 class="sec">실험 1 · 점수의 문제 (그림 1)</h2>
+<h2 class="sec">실험 1 · 점수의 문제 <small>(1.1절 · 예제 1-1, 그림 1-1)</small></h2>
 <p class="lede">두 사람이 판돈을 걸고 먼저 목표 점수에 닿는 쪽이 다 가져가기로 했는데, 승부가 중간에 멈췄습니다. 지금까지의 점수가 아니라, 계속했다면 각자 이겼을 확률로 나눕니다.</p>
 <div class="two">
   <div class="card">
@@ -76,7 +76,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card"><h3>페르마의 셈: 남은 판을 모두 치렀다고 치고 늘어놓기</h3><p id="fp"></p><div class="seqs" id="seqs"></div></div>
 </div>
 
-<h2 class="sec">실험 2 · 무게중심에 값이 있다 (그림 2)</h2>
+<h2 class="sec">실험 2 · 무게중심에 값이 있다 <small>(1.2–1.3절 · 예제 1-2~1-4, 그림 1-2)</small></h2>
 <p class="lede">결과마다 막대를 세우고 그 높이를 확률로 둡니다. 막대들이 균형을 이루는 받침점(▲)이 기댓값입니다. 막대를 눌러 높이를 바꿔 보세요.</p>
 <div class="btns" role="group" aria-label="예시"><button data-e="dice" class="on">주사위 게임</button><button data-e="bent">찌그러진 주사위</button><button data-e="out">야외 행사 (강행)</button><button data-e="lot">복권</button></div>
 <div class="two">
@@ -84,18 +84,20 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card"><table class="tbl" id="t2"></table><p id="t2n" style="font-size:.85em;color:var(--mute);margin:4px 0 0"></p><div class="status" id="st2" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 3 · 무한대의 상금, 왜 돈을 걸지 않나</h2>
+<h2 class="sec">실험 3 · 무한대의 상금, 왜 돈을 걸지 않나 <small>(1.4절 · 연습문제 9)</small></h2>
 <p class="lede">동전을 앞면이 나올 때까지 던져, n번째에 처음 앞면이 나오면 2ⁿ원을 받습니다. 기댓값은 무한대입니다. 정말 그런지 판을 늘려 가며 평균 상금을 재 보고, 베르누이의 효용으로 이 게임의 값을 다시 매겨 봅니다.</p>
 <div class="two">
   <div class="card"><div class="chart"><svg id="ch3" role="img" aria-label="판 수에 따른 평균 상금"></svg></div>
-    <div class="btns"><button class="main" id="g1k">1,000판 더</button><button id="g100k">10만 판 더</button><button id="g0">처음부터</button></div></div>
+    <div class="btns"><button class="main" id="g1k">1,000판 더</button><button id="g100k">10만 판 더</button><button id="g0">처음부터</button></div>
+    <div class="btns"><button id="rec">지금 값 기록하기</button><button id="recx">기록 지우기</button></div>
+    <table class="tbl" id="rect" aria-label="연습문제 9 기록표"></table></div>
   <div class="card"><div class="nums"><div class="num"><b id="n3a"></b><span>지금까지 판 수</span></div><div class="num"><b id="n3b"></b><span>한 판 평균 상금</span></div><div class="num"><b id="n3c"></b><span>가장 큰 상금</span></div><div class="num"><b id="n3d"></b><span>효용으로 본 이 게임의 값</span></div></div>
     <label class="rg" for="wl">내가 가진 재산 <output id="wlo"></output></label><input id="wl" type="range" min="0" max="8" step="1" value="0">
     <div class="status" id="st3" aria-live="polite"></div></div>
 </div>
 
-<p class="note">실험 1: A가 이기려면 a점, B가 이기려면 b점이 더 필요할 때, 많아야 a + b − 1판이면 승부가 납니다. 페르마는 그 판들을 모두 치렀다고 치고 가능한 결과를 늘어놓아 셌습니다. 한 판 승률이 반반이 아닐 때는 각 나열에 그 확률을 곱해 더합니다. 책의 예(목표 3점, A 2점, B 1점, 판돈 64만 원)는 3 : 1, 48만 원과 16만 원입니다.<br>
-실험 2: 기댓값 = Σ (값 × 확률). 복권은 한 장 1,000원, 100만 장 중 한 장이 5억 원인 책의 예입니다(당첨 막대는 너무 낮아 보이지 않으므로 숫자로 나타냅니다). 야외 행사는 맑으면(60%) +100만 원, 비가 오면(40%) −50만 원입니다.<br>
+<p class="note">실험 1: A가 이기려면 a점, B가 이기려면 b점이 더 필요할 때, 많아야 a + b − 1판이면 승부가 납니다. 페르마는 그 판들을 모두 치렀다고 치고 가능한 결과를 늘어놓아 셌습니다. 한 판 승률이 반반이 아닐 때는 각 나열에 그 확률을 곱해 더합니다. 예제 1-1(목표 3점, A 2점, B 1점, 판돈 64만 원)은 3 : 1, 48만 원과 16만 원입니다.<br>
+실험 2: 기댓값 = Σ (값 × 확률). 복권은 한 장 1,000원, 100만 장 중 한 장이 5억 원인 예제 1-3입니다(당첨 막대는 너무 낮아 보이지 않으므로 숫자로 나타냅니다). 찌그러진 주사위는 6이 1/2, 나머지 눈이 1/10씩 나오는 그림 1-2 (나)의 주사위입니다(기댓값 4,500원). 야외 행사(예제 1-4)는 맑으면(60%) +100만 원, 비가 오면(40%) −50만 원입니다.<br>
 실험 3: 효용으로 본 값은 베르누이의 로그 효용을 따른 확실성 등가입니다. 재산 W인 사람에게 이 게임의 값 c는 log(W + c) = Σ (1/2ⁿ) log(W + 2ⁿ)을 만족합니다. 재산이 0이면 정확히 4원입니다.</p>
 </main>
 
@@ -123,7 +125,7 @@ document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>
 $('pw').addEventListener('input',render1);
 
 /* 실험 2 */
-const EX={dice:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,1,1,1],lab:v=>v.toLocaleString()+'원',edit:true},bent:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,2,3,4],lab:v=>v.toLocaleString()+'원',edit:true},
+const EX={dice:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,1,1,1],lab:v=>v.toLocaleString()+'원',edit:true},bent:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,1,1,5],lab:v=>v.toLocaleString()+'원',edit:true},
   out:{v:[-50,100],p:[4,6],lab:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'만 원',edit:true,pct:true},lot:{v:[0,500000000],p:[999999,1],lab:v=>v?'5억 원':'꽝',am:v=>v.toLocaleString()+'원',edit:false}};
 let EK='dice',EV;
 function load2(k){EK=k;EV={v:EX[k].v.slice(),p:EX[k].p.slice(),pc:false};document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===k));render2()}
@@ -146,7 +148,7 @@ function render2(){const x=EX[EK],T=EV.p.reduce((a,b)=>a+b,0),pr=EV.p.map(v=>v/T
   $('hint2').textContent=x.edit?'막대가 있는 칸을 누르면 그 높이로 막대가 바뀝니다. 막대를 바꾸면 확률은 합이 100%가 되도록 정수 %로 맞춥니다.':'당첨 확률이 100만분의 1이라 당첨 막대는 보이지 않습니다.';
   $('t2').innerHTML='<tr><th>결과</th><th>확률</th><th>값 × 확률</th></tr>'+EV.v.map((v,i)=>`<tr><td>${EX[EK].lab(v)}</td><td>${prc(EV.p[i],T)}</td><td>${amt(v*EV.p[i],T)}</td></tr>`).join('')+`<tr><td><b>기댓값</b></td><td></td><td><b>${amt(SUM,T)}</b></td></tr>`;
   $('t2n').textContent=EV.v.some((v,i)=>(v*EV.p[i])%T)?'값 × 확률은 원 단위로 반올림했습니다. 기댓값은 반올림하기 전 값으로 계산합니다.':'';
-  const t={dice:mean===3500?'눈마다 확률이 1/6로 같으니 받침점은 정확히 3,500원입니다. 참가비가 3,500원이면 공정한 게임입니다.':`받침점이 ${amt(SUM,T)}으로 옮겨 갔습니다. 높은 막대 쪽으로 기웁니다.`,bent:`큰 눈이 더 잘 나오는 주사위라 받침점이 ${amt(SUM,T)}으로 오른쪽에 있습니다.`,
+  const t={dice:mean===3500?'눈마다 확률이 1/6로 같으니 받침점은 정확히 3,500원입니다. 참가비가 3,500원이면 공정한 게임입니다.':`받침점이 ${amt(SUM,T)}으로 옮겨 갔습니다. 높은 막대 쪽으로 기웁니다.`,bent:`6이 절반의 확률로 나오는 주사위라 6천 원 막대가 무거워 받침점이 ${amt(SUM,T)}으로 오른쪽에 옮겨 갑니다(그림 1-2의 (나)).`,
     out:`야외 강행의 기댓값은 0.6 × 100 + 0.4 × (−50) = ${Math.round(mean*10)/10}만 원입니다. 실내로 옮기면 날씨와 상관없이 20만 원입니다. 기댓값은 야외가 높지만, 결과의 폭은 −50에서 +100까지 넓습니다. 한 번뿐인 행사에서 50만 원 손해를 감당하기 어렵다면 실내도 똑같이 합리적입니다.`,
     lot:`5억 원 × 100만분의 1 = 500원. 1,000원을 내고 평균 500원을 돌려받는, 사는 사람에게 불리한 게임입니다. 받침점은 꽝 쪽에 거의 붙어 있습니다.`}[EK]||`기댓값은 ${mean.toFixed(1)}입니다.`;
   $('st2').textContent=EK==='dice'&&mean!==3500?`받침점이 ${amt(SUM,T)}으로 옮겨 갔습니다. 확률이 큰 막대 쪽으로 기웁니다.`:t}
@@ -166,11 +168,18 @@ function render3(){const W0=WL[+$('wl').value];$('wlo').textContent=W0?W0.toLoca
     let p='';for(let n=1;n<=nmax;n*=1.2)p+=(p?'L':'M')+X(n).toFixed(1)+','+Y(Math.log2(n)+1).toFixed(1);h+=`<path d="${p}" fill="none" stroke="${css('--gold')}" stroke-dasharray="5 4" stroke-width="2"/><text x="${R-4}" y="${Y(Math.log2(nmax)+1)-6}" text-anchor="end" font-size="11.5" fill="${css('--gold')}">어림: log₂(판 수) + 1</text>`;
     if(G.hist.length)h+=`<polyline points="${G.hist.map(([n,v])=>X(n).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${css('--navy')}" stroke-width="2.4"/>`;s.innerHTML=h}
   $('st3').innerHTML=(G.n?`${G.n.toLocaleString()}판을 해 보니 한 판 평균 상금이 ${(G.sum/G.n).toFixed(1)}원입니다. 판을 10배 늘려도 평균은 3~4원 남짓 오를 뿐입니다(금색 점선). 가끔 터지는 큰 상금이 평균을 끌어올리지만, 그런 판은 너무 드뭅니다. `:'판을 늘려 가며 평균 상금을 재 보세요. ')+
-    `베르누이의 로그 효용으로 따지면 재산 ${W0?W0.toLocaleString()+'원':'0원'}인 사람에게 이 게임은 약 <b>${ce(W0).toFixed(1)}원</b>짜리입니다. 기댓값이 무한대인 게임에 몇천 원 이상을 내려는 사람이 거의 없는 까닭입니다.`}
+    `베르누이의 로그 효용으로 따지면 재산 ${W0?W0.toLocaleString()+'원':'0원'}인 사람에게 이 게임은 약 <b>${ce(W0).toFixed(1)}원</b>짜리입니다. 기댓값이 무한대인 게임에 몇십 원 이상을 내려는 사람이 거의 없는 까닭입니다.`}
 $('g1k').addEventListener('click',()=>play(1000));$('g100k').addEventListener('click',()=>play(100000));$('g0').addEventListener('click',()=>{G={n:0,sum:0,max:0,hist:[],next:1};render3()});$('wl').addEventListener('input',render3);
 
 const ro=new ResizeObserver(()=>{render2();render3()});ro.observe($('ch2'));ro.observe($('ch3'));
 new MutationObserver(()=>{render1();render2();render3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+/* 연습문제 9 기록표 */
+let REC=[];
+function renderRec(){const t=document.getElementById('rect');if(!REC.length){t.innerHTML='<tr><td style="color:var(--mute)">‘10만 판 더’를 누른 뒤 ‘지금 값 기록하기’를 누르면 여기에 쌓입니다. ‘처음부터’를 눌러도 기록은 남습니다.</td></tr>';return}
+  t.innerHTML='<tr><th>#</th><th>판 수</th><th>한 판 평균</th><th>가장 큰 상금</th></tr>'+REC.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0].toLocaleString()}</td><td>${r[1].toFixed(1)}원</td><td>${r[2].toLocaleString()}원</td></tr>`).join('')}
+document.getElementById('rec').addEventListener('click',()=>{if(G.n){REC.push([G.n,G.sum/G.n,G.max]);renderRec()}});
+document.getElementById('recx').addEventListener('click',()=>{REC=[];renderRec()});
+renderRec();
 render1();load2('dice');render3();
 }
 </script>
