@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>믿음을 갱신하는 법</title>
+<title>3장 믿음을 갱신하는 법: 베이즈 추론 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,10 +56,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>믿음을 갱신하는 법</h1>
-<p class="lede">『선택의 수학』 3장의 실험대입니다. 친구가 멀쩡한 동전과 무게 동전 가운데 하나를 집어 던집니다. 앞면이나 뒷면이 나올 때마다 ‘지금 동전이 무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라갑니다.</p>
+<h1>3장 · 믿음을 갱신하는 법: 베이즈 추론</h1>
+<p class="lede">『선택과 의사결정의 수학』 3장의 실험대입니다. 친구가 멀쩡한 동전과 무게 동전 가운데 하나를 집어 던집니다. 앞면이나 뒷면이 나올 때마다 ‘지금 동전이 무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라갑니다.</p>
 
-<h2 class="sec">실험 1 · 동전 하나로 따라가 보기</h2>
+<h2 class="sec">실험 1 · 동전 하나로 따라가 보기 <small>(3.2절 · 예제 3-2, 그림 3-2, 표 3-1, 연습문제 9)</small></h2>
 <div class="two">
   <div class="card">
     <h3>지금의 믿음</h3><p>왼쪽이 ‘무게 동전’일 확률, 오른쪽이 ‘멀쩡한 동전’일 확률입니다.</p>
@@ -80,7 +80,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 2 · 출발점이 달라도, 증거가 충분하면 (그림 7, 표 1)</h2>
+<h2 class="sec">실험 2 · 출발점이 달라도, 증거가 충분하면 <small>(3.3절 · 예제 3-3, 그림 3-3, 표 3-2)</small></h2>
 <p class="lede">회의론자와 확신론자가 같은 동전 던지기를 지켜봅니다. 처음 믿음은 달라도 같은 증거가 쌓이면 어디로 가는지 보세요.</p>
 <div class="two">
   <div class="card"><div class="chart"><svg id="ch" role="img" aria-label="두 사람의 믿음 변화"></svg></div>
@@ -92,9 +92,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
     <div class="status" id="st2" aria-live="polite"></div>
   </div>
 </div>
-<div class="card" style="margin-top:14px"><h3>회의론자의 셈 (표 1과 같은 방식)</h3><p>분모는 그 면이 나오는 전체 몫입니다.</p><div class="scroll"><table class="tbl" id="tb"></table></div></div>
+<div class="card" style="margin-top:14px"><h3>회의론자의 셈 (표 3-2와 같은 방식)</h3><p>분모는 그 면이 나오는 전체 몫입니다.</p><div class="scroll"><table class="tbl" id="tb"></table></div></div>
 
-<p class="note">무게 동전일 확률을 p라 하면, 앞면을 본 뒤의 믿음은 (q × p) ÷ (q × p + 0.5 × (1 − p)), 뒷면을 본 뒤에는 ((1 − q) × p) ÷ ((1 − q) × p + 0.5 × (1 − p))입니다(q는 무게 동전의 앞면 확률, 책에서는 0.9). 본문의 수치(50% → 64% → 76% → 85% → 91%, 확신론자 90% → 94.2% → 96.7% → 98.1%)가 그대로 나옵니다. 회의론자는 이 페이지가 반올림 없이 계산해 16.7%, 26.5%, 39.3%, 53.8%, …, 97.5%가 나옵니다. 책의 표 1은 각 단계의 사후 확률을 소수 셋째 자리에서 반올림해 다음 단계에 넣었기 때문에 3, 4, 10단계에서 0.1%p씩 다릅니다(39.4%, 53.9%, 97.6%). ‘친구에게 던지게 하기’는 새 판마다 두 동전 가운데 하나를 반반의 확률로 몰래 고르고, 그 동전으로 실제로 던집니다. 사전 확률이 0%나 100%이면 어떤 증거로도 바뀌지 않습니다.</p>
+<p class="note">무게 동전일 확률을 p라 하면, 앞면을 본 뒤의 믿음은 (q × p) ÷ (q × p + 0.5 × (1 − p)), 뒷면을 본 뒤에는 ((1 − q) × p) ÷ ((1 − q) × p + 0.5 × (1 − p))입니다(q는 무게 동전의 앞면 확률, 교재에서는 0.9). 본문의 수치(50% → 64% → 76% → 85% → 91%, 확신론자 90% → 94.2% → 96.7% → 98.1%)가 그대로 나옵니다. 회의론자는 16.7%, 26.5%, 39.3%, 53.8%, …, 97.5%로 교재 표 3-2와 같은 값이 나옵니다. ‘친구에게 던지게 하기’는 새 판마다 두 동전 가운데 하나를 반반의 확률로 몰래 고르고, 그 동전으로 실제로 던집니다. 사전 확률이 0%나 100%이면 어떤 증거로도 바뀌지 않습니다.</p>
 </main>
 
 <script>
