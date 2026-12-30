@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공평하게 나누기</title>
+<title>8장 공평하게 나누기: 비례에서 부러움 없는 분배까지 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -57,27 +57,27 @@ label.rg output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>공평하게 나누기</h1>
-<p class="lede">『선택의 수학』 8장의 실험대입니다. 초콜릿·딸기·바닐라가 이어 붙은 긴 케이크를 세 사람이 나눕니다. 사람마다 맛의 가치를 다르게 매기기 때문에, 같은 조각도 누구에게는 크고 누구에게는 작습니다.</p>
+<h1>8장 · 공평하게 나누기: 비례에서 부러움 없는 분배까지</h1>
+<p class="lede">『선택과 의사결정의 수학』 8장의 실험대입니다. 초콜릿·딸기·바닐라가 이어 붙은 긴 케이크를 세 사람이 나눕니다. 사람마다 맛의 가치를 다르게 매기기 때문에, 같은 조각도 누구에게는 크고 누구에게는 작습니다.</p>
 
-<div class="card"><h3>세 사람의 입맛</h3><p>맛마다 얼마나 좋아하는지 정합니다. 합이 100%가 되도록 자동으로 맞춥니다. 각자 케이크 전체를 100%로 봅니다.</p>
+<div class="card" data-keep><h3>세 사람의 입맛</h3><p>맛마다 얼마나 좋아하는지 정합니다. 합이 100%가 되도록 자동으로 맞춥니다. 각자 케이크 전체를 100%로 봅니다.</p>
   <div class="prefs" id="prefs"></div>
   <div class="btns"><button id="pr0" class="on">A는 초콜릿, B는 딸기, C는 고르게</button><button id="pr1">셋 다 똑같은 입맛</button><button id="pr2">B와 C가 초콜릿을 다툼</button></div></div>
 
-<h2 class="sec">실험 1 · 너 자르고, 나 고르기</h2>
+<h2 class="sec">실험 1 · 너 자르고, 나 고르기 (8.2–8.3절 · 그림 8-1·8-3)</h2>
 <p class="lede">A가 자르고 B가 고릅니다. 칼을 움직여 보세요. B는 자기 눈에 더 큰 쪽을 가져가고, A는 남은 쪽을 갖습니다. A가 손해를 보지 않으려면 어디를 잘라야 할까요?</p>
 <div class="card"><div class="cake"><svg id="k1" role="img" aria-label="자르고 고르기"></svg></div>
   <label class="rg" for="knife">칼의 자리 <output id="knifeo"></output></label><input id="knife" type="range" min="0.02" max="0.98" step="any" value="0.3">
   <div class="btns"><button id="fair">A 기준으로 정확히 반 자르기</button><button id="mk">움직이는 칼로 세 사람 나누기</button></div>
   <div class="status" id="st1" aria-live="polite"></div></div>
 
-<h2 class="sec">실험 2 · 셀프리지–콘웨이: 세 사람의 부러움 없는 분배 (그림 18)</h2>
+<h2 class="sec">실험 2 · 셀프리지–콘웨이: 세 사람의 부러움 없는 분배 (8.4절 · 그림 8-4, 연습문제 8)</h2>
 <p class="lede">‘다음 단계’를 눌러 한 걸음씩 진행하세요. 아래 표는 각 사람이 누구의 몫을 얼마로 보는지입니다. 노란 칸이 자기 몫이고, 자기 몫보다 크게 보이는 남의 몫이 있으면 붉게 표시합니다(부러움).</p>
 <div class="card"><div class="steps" id="steps"></div><div class="cake"><svg id="k2" role="img" aria-label="셀프리지–콘웨이 절차"></svg></div>
   <div class="btns"><button class="main" id="next">다음 단계</button><button id="sc0">처음부터</button></div>
   <div class="two" style="margin-top:6px"><div class="status" id="st2" aria-live="polite"></div><table class="vt" id="vt"></table></div></div>
 
-<h2 class="sec">실험 3 · 쪼갤 수 없는 것은 돈으로 (그림 19)</h2>
+<h2 class="sec">실험 3 · 쪼갤 수 없는 것은 돈으로 (8.5절 · 예제 8-1, 그림 8-6, 연습문제 9)</h2>
 <p class="lede">A와 B가 큰 방과 작은 방이 있는 집의 임대료 100만 원을 나눕니다. 각자 큰 방을 얼마로 치는지, 그리고 큰 방을 쓰는 사람이 낼 몫 p를 정해 보세요.</p>
 <div class="card"><div class="two">
   <div><div class="rent"><svg id="rs" role="img" aria-label="부러움 없는 임대료 구간"></svg></div></div>
@@ -86,7 +86,7 @@ label.rg output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);
     <label class="rg" for="rp">큰 방 값 p <output id="rpo"></output></label><input id="rp" type="range" min="0" max="100" step="1" value="60">
     <div class="status" id="st3" aria-live="polite"></div></div></div></div>
 
-<p class="note">케이크의 왼쪽 3분의 1은 초콜릿, 가운데는 딸기, 오른쪽은 바닐라이고, 한 맛 안에서는 어디를 잘라도 같은 비율로 가치가 나뉩니다. 셀프리지–콘웨이에서 B가 가장 큰 조각을 다듬을 때는 그 조각의 오른쪽 끝을 잘라 냅니다. 자투리는 다듬은 조각을 갖지 않은 사람이 자기 기준으로 셋으로 자르고, 다듬은 조각을 가진 사람, A, 자른 사람 순으로 고릅니다. ‘움직이는 칼’은 칼을 왼쪽에서 오른쪽으로 밀다가, 아직 몫이 없는 누군가에게 칼 왼쪽이 전체의 1/3이 되는 순간 그 사람이 가져가는 방식입니다(마지막 사람은 남은 것 전부). 방세 예시의 기본값(A 70만 원, B 55만 원)은 책과 같습니다.</p>
+<p class="note">케이크의 왼쪽 3분의 1은 초콜릿, 가운데는 딸기, 오른쪽은 바닐라이고, 한 맛 안에서는 어디를 잘라도 같은 비율로 가치가 나뉩니다. 셀프리지–콘웨이에서 B가 가장 큰 조각을 다듬을 때는 그 조각의 오른쪽 끝을 잘라 냅니다. 자투리는 다듬은 조각을 갖지 않은 사람이 자기 기준으로 셋으로 자르고, 다듬은 조각을 가진 사람, A, 자른 사람 순으로 고릅니다. ‘움직이는 칼’은 칼을 왼쪽에서 오른쪽으로 밀다가, 아직 몫이 없는 누군가에게 칼 왼쪽이 전체의 1/3이 되는 순간 그 사람이 가져가는 방식입니다(마지막 사람은 남은 것 전부). 방세 예시의 기본값(A 70만 원, B 55만 원)은 예제 8-1과 같습니다.</p>
 </main>
 
 <script>
@@ -211,7 +211,7 @@ renderPrefs();all();
   else{hs=[...main.children].filter(e=>e.matches('h2.sec'));segs=hs.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!n.matches('h2.sec,p.note,.xlink')){els.push(n);n=n.nextElementSibling}return els})}
   if(hs.length<2)return;
   const name=h=>h.textContent.replace(/\s*\(.*?\)\s*$/,'').trim();
-  const rest=[...main.children].filter(e=>!e.matches('h1')&&!segs.some(s=>s.includes(e)));
+  const rest=[...main.children].filter(e=>!e.matches('h1')&&!e.hasAttribute('data-keep')&&!segs.some(s=>s.includes(e)));
   let cur=0;
   const bar=document.createElement('div');bar.className='xp-bar xp-hide';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','실험 이동');
   main.querySelector('h1').after(bar);

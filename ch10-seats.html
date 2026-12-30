@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>의석을 어떻게 나눌까</title>
+<title>10장 의석을 어떻게 나눌까: 배분의 수학과 역설 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -58,17 +58,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>의석을 어떻게 나눌까</h1>
-<p class="lede">『선택의 수학』 10장의 실험대입니다. 같은 인구(또는 득표)를 다섯 가지 방식으로 나누어 보고, 전체 의석을 한 석씩 늘려 가며 어떤 주의 의석이 오히려 줄어드는 순간을 찾아봅니다.</p>
+<h1>10장 · 의석을 어떻게 나눌까: 배분의 수학과 역설</h1>
+<p class="lede">『선택과 의사결정의 수학』 10장의 실험대입니다. 같은 인구(또는 득표)를 다섯 가지 방식으로 나누어 보고, 전체 의석을 한 석씩 늘려 가며 어떤 주의 의석이 오히려 줄어드는 순간을 찾아봅니다.</p>
 
-<div class="btns" role="group" aria-label="예시">
-  <button data-p="fig23" class="on">할당량 2.55, 2.80, 4.65 (그림 23)</button>
-  <button data-p="t7">득표 70, 20, 10에 7석 (표 7)</button>
-  <button data-p="alab">앨라배마 역설 (그림 24)</button>
+<div class="btns" role="group" aria-label="예시" data-keep>
+  <button data-p="fig23" class="on">예제 10-1 (할당량 2.55, 2.80, 4.65)</button>
+  <button data-p="ex102">예제 10-2 (네 정당, 5석)</button>
+  <button data-p="t7">득표 70, 20, 10에 7석 (연습문제 5)</button>
+  <button data-p="alab">예제 10-3 (앨라배마 역설)</button>
   <button data-p="five">주 다섯 개</button>
 </div>
 
-<h2 class="sec">실험 1 · 같은 인구, 다섯 가지 배분</h2>
+<h2 class="sec">실험 1 · 같은 인구, 다섯 가지 배분 (10.2–10.3절 · 예제 10-1·10-2, 연습문제 5)</h2>
 <div class="two">
   <div class="card"><h3>주(정당)와 인구(득표)</h3><p>숫자를 고치면 바로 다시 계산합니다.</p>
     <table class="pl" id="pl"></table>
@@ -81,7 +82,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 <div class="card" style="margin-top:14px"><h3>동트 방식의 몫 표</h3><p>각 주의 인구를 1, 2, 3, …으로 나눈 몫을 늘어놓고, 큰 것부터 의석 수만큼 골라 한 석씩 줍니다(노란 칸). 결과는 제퍼슨 방식과 같습니다.</p><div style="overflow-x:auto"><table class="dh" id="dh"></table></div></div>
 
-<h2 class="sec">실험 2 · 의석을 늘렸는데, 줄어든다</h2>
+<h2 class="sec">실험 2 · 의석을 늘렸는데, 줄어든다 (10.4절 · 예제 10-3, 그림 10-3, 연습문제 7)</h2>
 <p class="lede">전체 의석을 1석부터 늘려 가며 주마다 받는 의석을 선으로 그립니다. 어느 주의 선이 한 칸이라도 내려가면 앨라배마 역설이고, 붉은 점으로 표시합니다.</p>
 <div class="btns" role="group" aria-label="배분 방식"><button data-m="ham" class="on">최대 잉여법 (해밀턴)</button><button data-m="jef">제퍼슨 (동트)</button><button data-m="ada">애덤스</button><button data-m="web">웹스터</button><button data-m="hh">헌팅턴–힐</button></div>
 <div class="two" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
@@ -91,14 +92,14 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 
 <p class="note">최대 잉여법은 할당량의 정수부를 먼저 주고 남은 의석을 소수부가 큰 순서로 줍니다. 제수 방식 넷은 같은 결과를 내는 ‘최고 평균’ 계산으로 구합니다. 한 석씩 차례로, 인구 ÷ 기준값이 가장 큰 주에 줍니다. 기준값은 지금 가진 의석이 s일 때 제퍼슨 s+1, 애덤스 s, 웹스터 s+½, 헌팅턴–힐 √(s(s+1))입니다. 애덤스와 헌팅턴–힐은 s = 0일 때 기준값이 0이라, 모든 주가 먼저 한 석씩 받습니다. 동점은 표에 먼저 나온 주에 줍니다.<br>
-예시의 숫자는 책과 같습니다. 그림 23은 할당량이 2.55, 2.80, 4.65가 되도록 인구를 255, 280, 465로, 앨라배마 역설은 인구 61만, 59만, 20만으로 두었습니다. ‘주 다섯 개’는 설명을 위해 만든 숫자입니다.</p>
+예시의 숫자는 교재와 같습니다. 예제 10-1은 할당량이 2.55, 2.80, 4.65가 되도록 인구를 255, 280, 465로, 예제 10-3(앨라배마 역설)은 인구 61만, 59만, 20만으로 두었습니다. ‘주 다섯 개’는 설명을 위해 만든 숫자입니다.</p>
 </main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const PRE={fig23:{S:10,P:[['A',255],['B',280],['C',465]]},t7:{S:7,P:[['가',70],['나',20],['다',10]]},alab:{S:10,P:[['A',610000],['B',590000],['C',200000]]},five:{S:20,P:[['A',3550],['B',2620],['C',1840],['D',1260],['E',730]]}};
+const PRE={ex102:{S:5,P:[['가',41000],['나',29000],['다',17000],['라',13000]]},fig23:{S:10,P:[['A',255],['B',280],['C',465]]},t7:{S:7,P:[['가',70],['나',20],['다',10]]},alab:{S:10,P:[['A',610000],['B',590000],['C',200000]]},five:{S:20,P:[['A',3550],['B',2620],['C',1840],['D',1260],['E',730]]}};
 const MN={ham:'최대 잉여법 (해밀턴)',jef:'제퍼슨 (동트)',ada:'애덤스',web:'웹스터',hh:'헌팅턴–힐'};
 let G={S:10,P:[]},MET='ham';
 const jo=(w,a,b)=>{const t=w.replace(/[\s)]+$/,'').replace(/\)$/,'');const x=w.replace(/\s*\([^)]*\)\s*$/,'');const c=x.charCodeAt(x.length-1);const has=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28>0;return w+(has?a:b)};
@@ -173,7 +174,7 @@ load('fig23');
   else{hs=[...main.children].filter(e=>e.matches('h2.sec'));segs=hs.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!n.matches('h2.sec,p.note,.xlink')){els.push(n);n=n.nextElementSibling}return els})}
   if(hs.length<2)return;
   const name=h=>h.textContent.replace(/\s*\(.*?\)\s*$/,'').trim();
-  const rest=[...main.children].filter(e=>!e.matches('h1')&&!segs.some(s=>s.includes(e)));
+  const rest=[...main.children].filter(e=>!e.matches('h1')&&!e.hasAttribute('data-keep')&&!segs.some(s=>s.includes(e)));
   let cur=0;
   const bar=document.createElement('div');bar.className='xp-bar xp-hide';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','실험 이동');
   main.querySelector('h1').after(bar);

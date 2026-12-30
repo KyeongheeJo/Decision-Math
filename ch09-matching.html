@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>흔들리지 않는 짝 찾기</title>
+<title>9장 안정적 매칭: 흔들리지 않는 짝 찾기 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,16 +56,18 @@ select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px 
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>흔들리지 않는 짝 찾기</h1>
-<p class="lede">『선택의 수학』 9장의 실험대입니다. 지원자와 회사가 서로를 선호 순위로 줄 세웠을 때, 직접 짝을 지어 ‘불안정 쌍’을 찾아보고, 게일–섀플리의 잠정 수락을 한 걸음씩 돌려 보고, 제안하는 쪽을 바꾸면 결과가 누구에게 유리해지는지 봅니다.</p>
+<h1>9장 · 안정적 매칭: 흔들리지 않는 짝 찾기</h1>
+<p class="lede">『선택과 의사결정의 수학』 9장의 실험대입니다. 지원자와 회사가 서로를 선호 순위로 줄 세웠을 때, 직접 짝을 지어 ‘불안정 쌍’을 찾아보고, 게일–섀플리의 잠정 수락을 한 걸음씩 돌려 보고, 제안하는 쪽을 바꾸면 결과가 누구에게 유리해지는지 봅니다.</p>
 
-<div class="btns" role="group" aria-label="예시">
-  <button data-p="book" class="on">책의 예 (그림 20, 21)</button>
+<div class="btns" role="group" aria-label="예시" data-keep>
+  <button data-p="book" class="on">예제 9-1·9-2</button>
   <button data-p="cyc">누가 제안하느냐에 따라 갈리는 예</button>
   <button data-p="four">넷씩</button>
+  <button data-p="sim">심화 상자 (P·Q, R·S)</button>
+  <button data-p="ex3">예제 9-3</button>
 </div>
 
-<div class="card" style="margin-top:14px"><h3>선호 순위</h3><p>왼쪽일수록 더 원하는 상대입니다. ⇄를 눌러 이웃한 둘의 순서를 바꿀 수 있습니다.</p>
+<div class="card" style="margin-top:14px" data-keep><h3>선호 순위</h3><p>왼쪽일수록 더 원하는 상대입니다. ⇄를 눌러 이웃한 둘의 순서를 바꿀 수 있습니다.</p>
   <div class="two" style="margin-top:4px"><table class="prefs" id="pa"></table><table class="prefs" id="pc"></table></div></div>
 
 <h2 class="sec">실험 1 · 흔들리는 짝, 흔들리지 않는 짝</h2>
@@ -88,7 +90,7 @@ select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px 
 <p class="lede">가능한 모든 매칭 가운데 안정적인 것을 모두 찾아, 지원자와 회사가 각자 몇 순위 짝을 얻는지 견줍니다.</p>
 <div class="card" style="margin-top:12px"><table class="tbl" id="all"></table><div class="status" id="st3" aria-live="polite"></div></div>
 
-<p class="note">잠정 수락에서는 한 걸음마다, 아직 짝이 없는 제안자 모두가 자기를 거절하지 않은 상대 가운데 가장 원하는 곳에 동시에 제안하고, 받는 쪽은 지금 보류 중인 상대까지 포함해 가장 원하는 하나만 남기고 나머지를 거절합니다. 이렇게 라운드 단위로 돌려도 결과는 한 명씩 차례로 제안할 때와 같습니다. 책의 예는 본문(그림 20, 21)의 선호를 그대로 옮겼고, ‘누가 제안하느냐’와 ‘넷씩’ 예시는 설명을 위해 만든 선호입니다.</p>
+<p class="note">잠정 수락에서는 한 걸음마다, 아직 짝이 없는 제안자 모두가 자기를 거절하지 않은 상대 가운데 가장 원하는 곳에 동시에 제안하고, 받는 쪽은 지금 보류 중인 상대까지 포함해 가장 원하는 하나만 남기고 나머지를 거절합니다. 이렇게 라운드 단위로 돌려도 결과는 한 명씩 차례로 제안할 때와 같습니다. ‘예제 9-1·9-2’, ‘심화 상자’, ‘예제 9-3’은 교재의 선호를 그대로 옮겼습니다(예제 9-3의 남1~남4는 A~D, 여1~여4는 W~Z). ‘누가 제안하느냐에 따라 갈리는 예’와 ‘넷씩’은 설명을 위해 만든 선호입니다.</p>
 </main>
 
 <script>
@@ -98,6 +100,8 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const PRE={
   book:{A:['A','B','C'],C:['X','Y','Z'],pa:{A:'XYZ',B:'XZY',C:'YZX'},pc:{X:'BAC',Y:'ACB',Z:'ABC'},m:{A:'X',B:'Z',C:'Y'}},
   cyc:{A:['A','B','C'],C:['X','Y','Z'],pa:{A:'XYZ',B:'YZX',C:'ZXY'},pc:{X:'BCA',Y:'CAB',Z:'ABC'},m:{A:'Y',B:'Z',C:'X'}},
+  sim:{A:['P','Q'],C:['R','S'],pa:{P:'RS',Q:'SR'},pc:{R:'QP',S:'PQ'},m:{P:'R',Q:'S'}},
+  ex3:{A:['A','B','C','D'],C:['W','X','Y','Z'],pa:{A:'ZYXW',B:'ZWYX',C:'WXZY',D:'XWZY'},pc:{W:'ABCD',X:'ACBD',Y:'ABDC',Z:'CDBA'},m:{A:'W',B:'X',C:'Y',D:'Z'}},
   four:{A:['A','B','C','D'],C:['W','X','Y','Z'],pa:{A:'XWYZ',B:'WXZY',C:'XYWZ',D:'WZXY'},pc:{W:'ACBD',X:'BDAC',Y:'DABC',Z:'CBAD'},m:{A:'W',B:'X',C:'Y',D:'Z'}}};
 let P;
 function load(k){const p=PRE[k];P={A:p.A.slice(),C:p.C.slice(),pa:Object.fromEntries(Object.entries(p.pa).map(([a,s])=>[a,s.split('')])),pc:Object.fromEntries(Object.entries(p.pc).map(([c,s])=>[c,s.split('')])),m:{...p.m}};
@@ -191,7 +195,7 @@ load('book');
   else{hs=[...main.children].filter(e=>e.matches('h2.sec'));segs=hs.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!n.matches('h2.sec,p.note,.xlink')){els.push(n);n=n.nextElementSibling}return els})}
   if(hs.length<2)return;
   const name=h=>h.textContent.replace(/\s*\(.*?\)\s*$/,'').trim();
-  const rest=[...main.children].filter(e=>!e.matches('h1')&&!segs.some(s=>s.includes(e)));
+  const rest=[...main.children].filter(e=>!e.matches('h1')&&!e.hasAttribute('data-keep')&&!segs.some(s=>s.includes(e)));
   let cur=0;
   const bar=document.createElement('div');bar.className='xp-bar xp-hide';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','실험 이동');
   main.querySelector('h1').after(bar);
