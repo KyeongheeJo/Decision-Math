@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>정보의 무게를 재다</title>
+<title>12장 정보의 무게를 재다: 정보이론 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -68,10 +68,10 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>정보의 무게를 재다</h1>
-<p class="lede">『선택의 수학』 12장의 실험대입니다. 드문 일일수록 정보가 큰 까닭, 질문 하나가 왜 1비트인지, 엔트로피가 왜 압축의 바닥인지, 그리고 같은 크기의 사진이 왜 저장 공간을 다르게 차지하는지 직접 확인합니다.</p>
+<h1>12장 · 정보의 무게를 재다: 정보이론</h1>
+<p class="lede">『선택과 의사결정의 수학』 12장의 실험대입니다. 드문 일일수록 정보가 큰 까닭, 질문 하나가 왜 1비트인지, 엔트로피가 왜 압축의 바닥인지, 그리고 같은 크기의 사진이 왜 저장 공간을 다르게 차지하는지 직접 확인합니다.</p>
 
-<h2 class="sec">실험 1 · 놀라움이 곧 정보다 (그림 27)</h2>
+<h2 class="sec">실험 1 · 놀라움이 곧 정보다 (그림 12-1)</h2>
 <p class="lede">확률이 p인 일이 일어났다는 소식은 log₂(1/p)비트의 정보를 담습니다. 확률을 움직이거나 예를 골라 보세요. 오른쪽에서는 숨긴 수를 ‘예/아니요’ 질문으로 찾아냅니다.</p>
 <div class="two">
   <div class="card">
@@ -79,7 +79,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
       <button data-p="0.999">해가 동쪽에서 뜬다</button>
       <button data-p="0.5">동전이 앞면</button>
       <button data-p="0.1666667">주사위가 6</button>
-      <button data-p="0.001">한여름에 눈 (예시값 1/1000)</button>
+      <button data-p="0.001">천 명 중 한 명 당첨 (1/1000)</button>
       <button data-p="1.2277380399e-7">로또 1등 (1/8,145,060)</button>
     </div>
     <label class="rg" for="pv">일어날 확률 <output id="pvo"></output></label><input id="pv" type="range" min="-7" max="0" step="any" value="-0.30103">
@@ -100,7 +100,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   </div>
 </div>
 
-<h2 class="sec">실험 2 · 불확실할수록 무겁다, 그리고 압축의 바닥 (그림 28)</h2>
+<h2 class="sec">실험 2 · 불확실할수록 무겁다, 그리고 압축의 바닥 (그림 12-2, 12-3)</h2>
 <p class="lede">글을 적을 때 흔한 글자에는 짧은 부호를, 드문 글자에는 긴 부호를 줍니다(모스와 같은 생각입니다). 그렇게 해도 한 글자 평균 비트 수는 엔트로피 아래로 내려가지 않습니다. 글을 고치거나 예를 골라 보세요.</p>
 <div class="two">
   <div class="card">
@@ -111,7 +111,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   </div>
   <div class="card">
     <h3>글 한 편을 부호로 적기</h3>
-    <div class="pres" id="tp"><button data-t="ko">우리말 속담</button><button data-t="en">영어 문장</button><button data-t="rep">반복이 많은 글</button><button data-t="rnd">마구잡이 글자</button></div>
+    <div class="pres" id="tp"><button data-t="ko">우리말 속담</button><button data-t="en">영어 문장</button><button data-t="rep">반복이 많은 글</button><button data-t="rnd">마구잡이 글자</button><button data-t="abcd">예제 12-3 (A·B·C·D)</button></div>
     <textarea id="tx" aria-label="부호로 적을 글"></textarea>
     <div class="bars" id="bars2"></div>
     <div class="status" id="st2" aria-live="polite"></div>
@@ -139,7 +139,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   </div>
 </div>
 
-<p class="note">실험 1: 정보량은 log₂(1/p)비트입니다. 한여름 눈의 확률 1/1000은 설명을 위한 예시값이고, 로또 1등 확률 1/8,145,060은 45개 가운데 6개를 고르는 경우의 수입니다. 스무고개에서 갈래가 N이면 반으로 가르는 질문으로 많아야 ⌈log₂N⌉번이면 찾습니다. 한쪽으로 치우친 질문은 운이 좋으면 1비트보다 많이 알려 주지만, 평균으로는 1비트보다 적게 알려 줍니다.<br>
+<p class="note">실험 1: 정보량은 log₂(1/p)비트입니다. 천 명 중 한 명 당첨은 예제 12-1의 (4)이고, 로또 1등 확률 1/8,145,060은 45개 가운데 6개를 고르는 경우의 수입니다. 스무고개에서 갈래가 N이면 반으로 가르는 질문으로 많아야 ⌈log₂N⌉번이면 찾습니다. 한쪽으로 치우친 질문은 운이 좋으면 1비트보다 많이 알려 주지만, 평균으로는 1비트보다 적게 알려 줍니다.<br>
 실험 2: 엔트로피 H = Σ p·log₂(1/p)는 글자의 빈도만 보고 계산했습니다. 허프만 부호의 한 글자 평균 길이 L은 언제나 H ≤ L &lt; H + 1을 만족합니다. 실제 압축 프로그램은 앞 글자로 다음 글자를 짐작하는 데까지 나아가므로, 이렇게 빈도만 본 값보다 더 줄일 수도 있습니다. 그 바닥은 짐작까지 반영한 엔트로피입니다.<br>
 실험 3: 그림은 실험용으로 만든 것입니다. ‘옆 점으로 짐작’은 바로 왼쪽 점(첫 열은 바로 위 점)과의 밝기 차이의 엔트로피입니다. ‘실제로 묶어 보기’는 그 차이를 zip과 같은 deflate 방식으로 묶은 크기이며, 브라우저가 지원할 때만 나옵니다. 묶은 파일에는 부호표 같은 덧붙는 몫이 있어 엔트로피 값보다 조금 큽니다. 밝기 단계를 줄이면 원래 그림으로 되돌릴 수 없는 대신 더 작아집니다.</p>
 </main>
@@ -222,6 +222,7 @@ $('cv').addEventListener('input',render2a);
 const TX={ko:'가는 말이 고와야 오는 말이 곱다. 낮말은 새가 듣고 밤말은 쥐가 듣는다. 발 없는 말이 천 리 간다. 말 한마디로 천 냥 빚을 갚는다.',
  en:'THE MORE OFTEN A LETTER APPEARS IN A MESSAGE THE SHORTER ITS CODE SHOULD BE SO THAT THE WHOLE MESSAGE SENT OVER THE WIRE BECOMES AS SHORT AS POSSIBLE',
  rep:'가가가가가가가가나가가가가가가가가가가가나가가가가가가가가가가가가가가나가가가가가가가가가가가가가가가가가가나가가가가가가가가가가',
+ abcd:'AAAABBCD'.repeat(8),
  rnd:(()=>{const r=rng(12),a='ABCDEFGHIJKLMNOP';let s='';for(let i=0;i<160;i++)s+=a[Math.floor(r()*16)];return s})()};
 const MORSE={A:'·−',B:'−···',C:'−·−·',D:'−··',E:'·',F:'··−·',G:'−−·',H:'····',I:'··',J:'·−−−',K:'−·−',L:'·−··',M:'−−',N:'−·',O:'−−−',P:'·−−·',Q:'−−·−',R:'·−·',S:'···',T:'−',U:'··−',V:'···−',W:'·−−',X:'−··−',Y:'−·−−',Z:'−−··'};
 function huff(cnt){const keys=Object.keys(cnt);if(keys.length===1)return{[keys[0]]:'0'};

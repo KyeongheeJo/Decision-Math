@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>서로의 수를 읽다</title>
+<title>14장 게임이론 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -65,15 +65,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>서로의 수를 읽다</h1>
-<p class="lede">『선택의 수학』 14장의 실험대입니다. 보수표에서 내시 균형을 찾아보고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 여러 전략을 겨루게 하고 세대를 거듭시켜 협력이 살아남는지 봅니다.</p>
+<h1>14장 · 게임이론</h1>
+<p class="lede">『선택과 의사결정의 수학』 14장의 실험대입니다. 보수표에서 내시 균형을 찾아보고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 여러 전략을 겨루게 하고 세대를 거듭시켜 협력이 살아남는지 봅니다.</p>
 
-<h2 class="sec">실험 1 · 균형은 어디에 있나</h2>
+<h2 class="sec">실험 1 · 균형은 어디에 있나 (14.2–14.4절 · 예제 14-1~14-3)</h2>
 <p class="lede">게임을 고르면 두 사람의 보수표가 나옵니다. 각 칸의 ‘최선’ 표시는 상대의 수를 전제로 그 사람에게 가장 좋은 대응입니다. 두 사람 모두 최선인 칸, 곧 누구도 혼자 바꿔서 나아질 수 없는 칸이 내시 균형입니다.</p>
-<div class="btns" role="group" aria-label="게임"><button data-g="pd" class="on">두 죄수 (그림 32)</button><button data-g="chicken">치킨 게임</button><button data-g="rps">가위바위보 (그림 33)</button></div>
+<div class="btns" role="group" aria-label="게임"><button data-g="pd" class="on">죄수의 딜레마 (예제 14-1)</button><button data-g="chicken">치킨 게임 (예제 14-2)</button><button data-g="rps">가위바위보 (예제 14-3)</button></div>
 <div class="two"><div class="card"><table class="mx" id="mx"></table></div><div class="card"><div class="status" id="st1" style="margin-top:0" aria-live="polite"></div></div></div>
 
-<h2 class="sec">실험 2 · 반복 죄수의 딜레마 직접 두기</h2>
+<h2 class="sec">실험 2 · 반복 죄수의 딜레마 직접 두기 (14.6절)</h2>
 <p class="lede">상대 전략을 하나 고르고, 판마다 협력할지 배신할지 정하세요. 두 사람은 한 판에 <b>동시에</b> 냅니다. 상대는 이번 판의 내 수를 보지 못하고, 지난 판까지의 기록만 보고 미리 정해 둡니다. 몇 판으로 끝나는지는 미리 알려 주지 않습니다. 점수는 액설로드 대회와 같습니다: 둘 다 협력 3점씩, 둘 다 배신 1점씩, 혼자 배신하면 5점과 0점.</p>
 <div class="two">
   <div class="card"><label for="opp" style="font-weight:500">상대</label> <select id="opp"></select>
@@ -83,7 +83,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
     <div class="status" id="st2" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 3 · 액설로드의 대회 (그림 35)</h2>
+<h2 class="sec">실험 3 · 액설로드의 대회 (14.6절 · 그림 14-5)</h2>
 <p class="lede">참가 전략을 고르고 대회를 엽니다. 모든 전략이 서로, 그리고 자기 복제본과 200판씩 겨루고, 판당 평균 점수로 순위를 매깁니다. 아래 그래프는 점수가 높은 전략일수록 다음 세대에 더 많이 퍼지는 ‘생태계’를 50세대 돌린 결과입니다.</p>
 <div class="card" style="margin-top:12px"><div class="chk" id="field"></div>
   <label class="rg" for="noise" style="max-width:520px">실수 확률 (의도와 반대로 둘 확률) <output id="noiseo"></output></label><input id="noise" type="range" min="0" max="0.1" step="0.01" value="0" style="max-width:520px">
@@ -94,7 +94,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 <div class="status" id="st3" aria-live="polite" style="background:var(--panel)"></div>
 
-<p class="note">실험 1의 두 죄수 보수표는 책 본문의 형량(년)을 그대로 쓰며 작을수록 좋습니다. 치킨 게임과 가위바위보의 숫자는 설명을 위해 정한 값입니다. 가위바위보에는 순수 전략의 균형이 없고, 셋을 1/3씩 섞는 혼합전략만이 균형입니다.<br>
+<p class="note">실험 1의 죄수의 딜레마 보수표는 예제 14-1의 형량(년)을 그대로 쓰며 작을수록 좋습니다. 치킨 게임과 가위바위보의 숫자는 예제 14-2·14-3과 같습니다. 가위바위보에는 순수 전략의 균형이 없고, 셋을 1/3씩 섞는 혼합전략만이 균형입니다.<br>
 실험 3의 전략 가운데 ‘몰래 배신’과 ‘떠보기꾼’은 액설로드 대회에 실제로 나왔던 전략의 생각을 단순하게 옮긴 것입니다. 무작위가 섞인 전략이 있어 대회를 열 때마다 점수가 조금씩 달라지며, 대회는 매번 10번 되풀이해 평균합니다. 어떤 전략이 이기는지는 누가 참가하느냐에 크게 달려 있습니다. 액설로드도 이 점을 강조했습니다. 생태계는 각 전략의 몫에 그 세대의 평균 점수를 곱해 다음 세대의 몫을 정합니다.</p>
 </main>
 
@@ -104,7 +104,7 @@ const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 /* 실험 1 */
 const GM={pd:{r:['입 다물기','자백'],c:['입 다물기','자백'],u:[[[-1,-1],[-5,0]],[[0,-5],[-3,-3]]],fmt:v=>v===0?'석방':`${-v}년`,unit:'형량(짧을수록 좋음)'},
-  chicken:{r:['꺾기','직진'],c:['꺾기','직진'],u:[[[0,0],[-1,1]],[[1,-1],[-10,-10]]],fmt:v=>v>0?`+${v}`:String(v),unit:'보수'},
+  chicken:{r:['회피','직진'],c:['회피','직진'],u:[[[0,0],[-1,1]],[[1,-1],[-10,-10]]],fmt:v=>v>0?`+${v}`:String(v),unit:'보수'},
   rps:{r:['가위','바위','보'],c:['가위','바위','보'],u:[[[0,0],[-1,1],[1,-1]],[[1,-1],[0,0],[-1,1]],[[-1,1],[1,-1],[0,0]]],fmt:v=>v>0?'이김':v<0?'짐':'비김',unit:'승패'}};
 let GK='pd';
 function render1(){document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===GK));const g=GM[GK],R=g.r.length,C=g.c.length;
@@ -114,7 +114,7 @@ function render1(){document.querySelectorAll('[data-g]').forEach(b=>b.classList.
     h+=`<td class="${n?'ne':''}"><span class="a">${g.fmt(u1)}</span> / <span class="b">${g.fmt(u2)}</span><span class="br">${a?'1의 최선':''}${a&&b?' · ':''}${b?'2의 최선':''}</span></td>`}h+='</tr>'}
   $('mx').innerHTML=h;
   $('st1').innerHTML=GK==='pd'?`사람 2가 입을 다물든 자백하든, 사람 1에게는 자백이 최선입니다(우월전략). 사람 2도 마찬가지입니다. 그래서 <b>(자백, 자백)</b>이 유일한 내시 균형이고, 둘은 각자 3년을 삽니다. 함께 입을 다물었다면 1년이었는데도, 그 칸에서는 누구든 혼자 자백으로 바꾸면 석방되니 버티지 못합니다.`
-    :GK==='chicken'?`내시 균형이 둘입니다: <b>(꺾기, 직진)</b>과 <b>(직진, 꺾기)</b>. 둘 다 안정적이지만 누가 영웅이 될지는 정해지지 않습니다. 둘 다 직진하는 칸은 파멸(−10)이고, 균형이 아닙니다.`
+    :GK==='chicken'?`고정된 전략의 내시 균형이 둘입니다: <b>(회피, 직진)</b>과 <b>(직진, 회피)</b>. 둘 다 안정적이지만 누가 영웅이 될지는 정해지지 않습니다. 둘 다 직진하는 칸은 파멸(−10)이고, 균형이 아닙니다. 이 밖에 두 사람이 저마다 1/10의 확률로 직진하는 혼합전략 균형도 하나 있습니다(교재 연습문제 5).`
     :`어떤 칸에도 두 사람의 ‘최선’이 함께 있지 않습니다. 순수 전략의 균형이 없습니다. 무엇이든 정해 두면 상대가 그것을 이기는 수로 바꿉니다. 셋을 정확히 1/3씩 무작위로 섞으면, 상대가 무엇을 내든 이길 확률과 질 확률이 같아집니다. 이것이 유일한 균형(혼합전략)입니다.`}
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{GK=b.dataset.g;render1()}));
 

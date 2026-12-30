@@ -48,9 +48,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
 <h1>점과 선으로 푸는 세상</h1>
-<p class="lede">『선택의 수학』 15장의 실험대입니다. 다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 가장 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크가 어떻게 매겨지는지 봅니다.</p>
+<p class="lede">『선택과 의사결정의 수학』 15장의 실험대입니다. 다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 가장 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크가 어떻게 매겨지는지 봅니다.</p>
 
-<h2 class="sec">실험 1 · 다리 건너기 (그림 36)</h2>
+<h2 class="sec">실험 1 · 다리 건너기 (그림 15-1)</h2>
 <p class="lede">쾨니히스베르크의 네 땅과 일곱 다리입니다. 오른쪽에서 땅과 땅 사이의 다리 수를 바꿔 보세요. 점의 숫자는 차수(그 땅에 놓인 다리 수)이고, 홀수 차수인 점은 붉게 표시합니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s1" role="img" aria-label="쾨니히스베르크의 땅과 다리"></svg></div>
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   <div class="card"><table class="br" id="br"></table><div class="status" id="st1" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 2 · 가장 싸게 잇기 (그림 37)</h2>
+<h2 class="sec">실험 2 · 가장 싸게 잇기 (그림 15-3)</h2>
 <p class="lede">여섯 지점을 전력선으로 잇습니다. 변의 숫자는 비용입니다. ‘한 걸음’을 누르면 가장 싼 변부터 하나씩 살펴보고, 이미 이어진 두 점을 또 잇는(고리를 만드는) 변은 건너뜁니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s2" role="img" aria-label="최소 신장 트리"></svg></div>
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <div class="card" style="margin-top:14px"><h3>한 글자의 함정: 모든 점을 한 번씩 도는 길의 수</h3><p>외판원 문제에서 도시가 n개면 비교할 순환 경로가 (n − 1)! ÷ 2가지입니다. 1초에 10억 개를 비교한다고 할 때 걸리는 시간입니다.</p>
   <table class="tbl" id="tsp"></table></div>
 
-<h2 class="sec">실험 3 · 누가 중요한가: 페이지랭크 (그림 38)</h2>
+<h2 class="sec">실험 3 · 누가 중요한가: 페이지랭크 (그림 15-5)</h2>
 <p class="lede">페이지 여섯 개와 그 사이의 링크입니다. 페이지를 하나 누른 뒤 다른 페이지를 누르면 그 링크를 걸거나 지웁니다. 원의 크기가 페이지랭크, 곧 무작위 서퍼가 그 페이지에 머무는 시간의 비율입니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s3" role="img" aria-label="페이지와 링크"></svg></div>
@@ -78,7 +78,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 
 <div class="xlink" style="margin-top:22px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:14.5px;max-width:86ch"><a style="color:var(--navy);font-weight:700" href="https://kyeongheejo.github.io/Geometry-of-Relations/ch01-bridges.html" target="_blank" rel="noopener">함께 보기 · 『관계의 기하학』 1장 「쾨니히스베르크의 다리」 →</a><br>같은 다리를 지도처럼 늘이고 구부려도 답이 그대로인지 보고, 오일러의 글자 세기로 다시 풉니다.</div>
 <p class="note">실험 1의 일곱 다리는 1736년 쾨니히스베르크 그대로입니다(크나이프호프섬 5개, 나머지 세 땅 3개씩). 산책로는 홀수 차수인 점이 0개 또는 2개일 때 히어홀처의 방법으로 찾습니다.<br>
-실험 2의 그래프 모양은 설명을 위해 만든 것이고, 비용은 그림 37의 과정(2, 3, 4, 4를 고르고 5 하나를 건너뛴 뒤 다른 5로 합쳐 총 18)과 같게 맞췄습니다. 방법은 크러스컬 알고리즘입니다.<br>
+실험 2의 그래프 모양은 설명을 위해 만든 것이고, 비용은 그림 15-3과 같은 과정(2, 3, 4, 4를 고르고 5 하나를 건너뛴 뒤 다른 5로 합쳐 총 18)과 같게 맞췄습니다. 방법은 크러스컬 알고리즘입니다.<br>
 실험 3의 페이지랭크는 서퍼가 7번에 6번은 링크를 따라가고 1번은 아무 페이지로나 건너뛴다고 두고(감쇠 계수 6/7), 링크가 없는 페이지에서는 아무 페이지로 건너뜁니다. ‘한 번 갱신’은 거듭제곱법의 한 단계이고, 수십 번 거듭하면 하나의 분포로 수렴합니다.</p>
 </main>
 

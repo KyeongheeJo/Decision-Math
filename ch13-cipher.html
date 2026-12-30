@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>비밀을 지키는 법</title>
+<title>13장 비밀을 지키는 법: 암호의 수학 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -71,10 +71,10 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>비밀을 지키는 법</h1>
-<p class="lede">『선택의 수학』 13장의 실험대입니다. 글자를 밀거나 바꿔 적는 옛 암호가 어떻게 뚫리는지, 곱하기는 쉬운데 되돌리기는 왜 어려운지, 그리고 세제곱으로 잠그고 일곱제곱으로 푸는 RSA의 뼈대를 직접 확인합니다.</p>
+<h1>13장 · 비밀을 지키는 법: 암호의 수학</h1>
+<p class="lede">『선택과 의사결정의 수학』 13장의 실험대입니다. 글자를 밀거나 바꿔 적는 옛 암호가 어떻게 뚫리는지, 곱하기는 쉬운데 되돌리기는 왜 어려운지, 세제곱으로 잠그고 일곱제곱으로 푸는 RSA의 뼈대, 그리고 비밀을 밝히지 않고 증명하는 영지식 증명을 직접 확인합니다.</p>
 
-<h2 class="sec">실험 1 · 글자를 옮기던 시절</h2>
+<h2 class="sec">실험 1 · 글자를 옮기던 시절 (13.1절 · 예제 13-1)</h2>
 <p class="lede">시저 암호는 열쇠가 25가지뿐이라 다 시도하면 뚫립니다. 글자를 제멋대로 짝지어 바꾸는 치환 암호는 열쇠가 약 4 × 10²⁶가지인데도, 글자 빈도라는 규칙성 때문에 풀립니다.</p>
 <div class="two">
   <div class="card">
@@ -101,11 +101,11 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   <div class="status" id="st1b" aria-live="polite"></div>
 </div>
 
-<h2 class="sec">실험 2 · 곱하기는 쉽고, 되돌리기는 어렵다 (그림 30)</h2>
+<h2 class="sec">실험 2 · 곱하기는 쉽고, 되돌리기는 어렵다 (13.4절 · 그림 13-3)</h2>
 <p class="lede">소수 두 개를 곱하는 데는 곱셈 한 번이면 됩니다. 곱한 수만 보고 두 소수를 찾으려면, 가장 단순한 방법으로는 작은 수부터 하나씩 나눠 봐야 합니다. 소수의 자릿수를 늘려 가며 시도 횟수를 견주어 보세요.</p>
 <div class="two">
   <div class="card">
-    <div class="pres" id="fp"><button data-f="61,53">61 × 53 (책의 예)</button></div>
+    <div class="pres" id="fp"><button data-f="61,53">61 × 53 (그림 13-3)</button></div>
     <label class="rg" for="fd">소수 하나의 자릿수 <output id="fdo"></output></label><input id="fd" type="range" min="1" max="7" step="1" value="2">
     <div class="btns"><button class="main" id="fnew">새 소수 두 개 골라 곱하기</button><button id="ffac">곱한 수만 보고 인수분해</button></div>
     <div class="nums">
@@ -124,8 +124,8 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   </div>
 </div>
 
-<h2 class="sec">실험 3 · 세제곱으로 잠그고 일곱제곱으로 푼다 (그림 31, 표 8)</h2>
-<p class="lede">두 소수를 고르면 잠그는 수(공개키)와 푸는 수(개인키)가 정해집니다. 기본값은 책의 예, 3 × 11 = 33, 잠그는 수 3, 푸는 수 7입니다.</p>
+<h2 class="sec">실험 3 · 세제곱으로 잠그고 일곱제곱으로 푼다 (13.4–13.5절 · 예제 13-2)</h2>
+<p class="lede">두 소수를 고르면 잠그는 수(공개키)와 푸는 수(개인키)가 정해집니다. 기본값은 예제 13-2, 3 × 11 = 33, 잠그는 수 3, 푸는 수 7입니다.</p>
 <div class="two">
   <div class="card">
     <div class="row"><label for="rp">소수 p</label><select id="rp"></select><label for="rq">소수 q</label><select id="rq"></select><label for="re">잠그는 수</label><select id="re"></select></div>
@@ -154,9 +154,30 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   </div>
 </div>
 
+<h2 class="sec">실험 4 · 비밀을 밝히지 않고 증명하기 (13.6절 · 그림 13-4, 예제 13-3)</h2>
+<p class="lede">페기는 동굴 안 마법의 문을 여는 주문을 안다고 주장합니다. 페기가 A나 B 가운데 한쪽으로 들어가면, 빅터가 나올 쪽을 외칩니다. 주문을 알면 늘 그쪽으로 나오고, 모르면 처음 들어간 쪽으로만 나올 수 있습니다.</p>
+<div class="two">
+  <div class="card">
+    <div class="pres" id="zk"><button data-z="1" class="on">주문을 아는 페기</button><button data-z="0">주문을 모르는 페기</button></div>
+    <div class="btns"><button class="main" id="zone">한 번 확인하기</button><button id="zreset">처음부터</button></div>
+    <div class="nums">
+      <div class="num"><b id="zrun">0번</b><span>지금까지 내리 통과한 횟수</span></div>
+      <div class="num"><b id="zprob">—</b><span>주문을 모르고 운으로만 여기까지 통과할 확률</span></div>
+    </div>
+    <div class="status" id="stz" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>주문을 모르는 페기 1만 명</h3>
+    <p>주문을 모르는 페기 1만 명에게 각각 같은 횟수만큼 확인을 해 봅니다. 끝까지 통과한 사람이 몇 명인지 셉니다.</p>
+    <label class="rg" for="zk2">확인 횟수 <output id="zk2o"></output></label><input id="zk2" type="range" min="1" max="20" step="1" value="5">
+    <div class="btns"><button class="main" id="zsim">1만 명 확인하기</button></div>
+    <div class="status" id="stz2" aria-live="polite"></div>
+  </div>
+</div>
 <p class="note">실험 1: 치환 암호 문제의 글은 이 페이지를 위해 쓴 영어 글입니다. ‘빈도 순서대로 짐작’은 영어 글자 빈도의 일반적인 순서(E, T, A, O, I, N, S, H, R, D, L, C, U, M, W, F, G, Y, P, B, V, K, J, X, Q, Z)를 암호문 글자 빈도 순서에 그대로 대응시킨 것입니다. 26글자를 줄 세우는 경우의 수는 26! ≈ 4.03 × 10²⁶입니다.<br>
 실험 2: 인수분해는 2부터 곱한 수의 제곱근까지 차례로 나눠 보는 가장 단순한 방법으로 했습니다. 실제로는 훨씬 빠른 방법들이 있지만, 600자리가 넘는 수 앞에서는 그 방법들로도 오늘날의 컴퓨터로 끝낼 수 없습니다. 아래의 어림은 이 단순한 방법을 기준으로 한 것입니다.<br>
-실험 3: 푸는 수 d는 (잠그는 수 × d)를 (p−1)(q−1)로 나눈 나머지가 1이 되는 수입니다. 실제 RSA는 수백 자리 소수를 쓰고, 같은 숫자가 늘 같은 암호문이 되지 않도록 덧붙이는 장치도 함께 씁니다. 여기서는 뼈대만 보입니다.</p>
+실험 3: 푸는 수 d는 (잠그는 수 × d)를 (p−1)(q−1)로 나눈 나머지가 1이 되는 수입니다. 실제 RSA는 수백 자리 소수를 쓰고, 같은 숫자가 늘 같은 암호문이 되지 않도록 덧붙이는 장치도 함께 씁니다. 여기서는 뼈대만 보입니다.<br>
+실험 4: 동굴 이야기는 영지식 증명을 설명하려고 지어낸 것입니다. 들어갈 쪽과 나올 쪽은 매번 무작위로 정하므로, 누를 때마다 결과가 달라집니다.</p>
 </main>
 <script>
 {
@@ -257,6 +278,30 @@ $('rp').addEventListener('change',()=>{fillE(+$('re').value);SG=null;renderR()})
 $('re').addEventListener('change',()=>{SG=null;renderR()});$('rm').addEventListener('input',renderR);$('rw').addEventListener('input',renderW);
 
 fillE(3);renderC();newKey();renderF();renderR();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let KNOW=true,RUN=0,LOG=[];
+const pr=k=>k===0?'—':k<=10?`1/${Math.pow(2,k).toLocaleString('ko-KR')}`:`약 ${(Math.pow(2,-k)*100).toPrecision(2)}%`;
+function renderZ(msg){$('zrun').textContent=RUN+'번';$('zprob').textContent=RUN?`${pr(RUN)} (${(Math.pow(2,-RUN)*100).toPrecision(3)}%)`:'—';
+  document.querySelectorAll('#zk button').forEach(b=>b.classList.toggle('on',(b.dataset.z==='1')===KNOW));
+  $('stz').innerHTML=msg||(KNOW?'주문을 아는 페기입니다. ‘한 번 확인하기’를 눌러 보세요.':'주문을 모르는 페기입니다. 운이 얼마나 오래 갈까요?')}
+$('zone').addEventListener('click',()=>{const go=Math.random()<0.5?'A':'B',ask=Math.random()<0.5?'A':'B';
+  let ok,how;
+  if(KNOW){ok=true;how=go===ask?`${go}로 들어갔고 빅터가 ${ask}로 나오라고 해서 그대로 나왔습니다.`:`${go}로 들어갔는데 빅터가 ${ask}로 나오라고 해서, 마법의 문을 열고 건너가 ${ask}로 나왔습니다.`}
+  else{ok=go===ask;how=ok?`${go}로 들어갔고 마침 빅터도 ${ask}로 나오라고 해서 운 좋게 통과했습니다.`:`${go}로 들어갔는데 빅터가 ${ask}로 나오라고 했습니다. 문을 열 수 없어 <span class="ng" style="color:var(--red);font-weight:700">들통났습니다</span>.`}
+  if(ok){RUN++;renderZ(how+(KNOW?' 빅터가 들은 것은 ‘요구한 쪽으로 나왔다’는 사실뿐, 주문은 한 글자도 알지 못합니다.':` 운으로 ${RUN}번 내리 통과할 확률은 ${pr(RUN)}입니다.`))}
+  else{const r=RUN;RUN=0;renderZ(how+` ${r}번 통과한 뒤였습니다.`)}});
+$('zreset').addEventListener('click',()=>{RUN=0;renderZ()});
+document.querySelectorAll('#zk button').forEach(b=>b.addEventListener('click',()=>{KNOW=b.dataset.z==='1';RUN=0;renderZ()}));
+function zk2o(){$('zk2o').textContent=$('zk2').value+'번'}
+$('zk2').addEventListener('input',()=>{zk2o();$('stz2').textContent=''});
+$('zsim').addEventListener('click',()=>{const k=+$('zk2').value,N=10000;let pass=0;for(let i=0;i<N;i++){let ok=true;for(let j=0;j<k&&ok;j++)ok=Math.random()<0.5;if(ok)pass++}
+  const ex=N*Math.pow(2,-k);
+  $('stz2').innerHTML=`${k}번 확인에서 1만 명 가운데 <b>${pass.toLocaleString('ko-KR')}명</b>이 운으로 끝까지 통과했습니다. 이론으로는 1만 × (1/2)<sup>${k}</sup> ≈ ${ex<1?ex.toFixed(2):Math.round(ex).toLocaleString('ko-KR')}명입니다.`+(k>=14?' 확인 횟수가 늘수록 운으로 통과하는 사람은 거의 사라집니다.':'')});
+zk2o();renderZ();
 }
 </script>
 <!-- XP-NAV v2: 실험마다 고유 주소(#expN)와 한 실험만 보기(?only=N) -->
