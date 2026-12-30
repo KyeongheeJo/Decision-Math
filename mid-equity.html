@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중간 장 공리주의와 평등주의, 그리고 수학 · 선택과 의사결정의 수학</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 교재와 같게.
+   IDEA: 합을 볼까, 바닥을 볼까. 같은 선택지를 두 잣대로 견주고, 정류장 하나로 다수의 편의와 가장 먼 집을 저울질한다.
+   COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5(공리주의·합), 초록 #3E8E5E(평등주의·바닥), 빨강 #B33A3A(파레토 열등). Noto Sans KR. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--gold:#C8961E;--panel:#f6f7f9;--hi:#fdf1d8;--bad:#f6d5d5;
+  --s0:#2E74B5;--s1:#3E8E5E;--s2:#C8961E;--s3:#8A5FA8;--s4:#B5762E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020;--bad:#4a2626;--s0:#6aa6dc;--s1:#7cc49a;--s2:#e2b84f;--s3:#c29be0;--s4:#e0a868}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020;--bad:#4a2626;--s0:#6aa6dc;--s1:#7cc49a;--s2:#e2b84f;--s3:#c29be0;--s4:#e0a868}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pl{width:100%;border-collapse:collapse;font-size:15px}
+.pl td{padding:5px 4px;border-bottom:1px solid var(--rule)}
+.pl input{font:inherit;font-size:15px;width:100%;min-height:38px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 8px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}
+label{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.res{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.res th:first-child,.res td:first-child{text-align:left}
+.res th{font-size:12.5px;color:var(--mute);font-weight:500}
+.res td.bad{background:var(--bad);color:var(--red);font-weight:700}
+.res tr.q td{color:var(--mute)}
+.res small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.dh{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.dh th,.dh td{padding:5px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.dh th:first-child,.dh td:first-child{text-align:left}
+.dh th{font-size:12.5px;color:var(--mute);font-weight:500}
+.dh td.w{background:var(--hi);font-weight:700}
+.chart{position:relative;height:320px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--panel);font-size:15px}
+.status.alert{border-left-color:var(--red)}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.opt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.opt th,.opt td{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:center}
+.opt th{font-size:12.5px;color:var(--mute);font-weight:500}
+.opt td:first-child{text-align:left;font-weight:700}
+.opt input{font:inherit;font-size:15px;width:48px;min-height:36px;text-align:center;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.opt tr.u td.sum{background:var(--hi);font-weight:700;color:var(--blue)}
+.opt tr.r td.min{background:var(--hi);font-weight:700;color:var(--s1)}
+.opt tr.p td:first-child{color:var(--red)}
+.opt tr.w td.sc{background:var(--navy);color:var(--bg);font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px}
+.tag.p{background:var(--bad);color:var(--red)}
+.grid{position:relative;height:360px}.grid>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+</style>
+
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>중간 장 · 공리주의와 평등주의, 그리고 수학</h1>
+<p class="lede">『선택과 의사결정의 수학』 중간 장의 실험대입니다. 같은 선택지를 ‘모든 몫의 합’과 ‘가장 작은 몫’이라는 두 잣대로 견주어 보고, 마을 정류장을 어디에 세울지 다수의 편의와 가장 먼 집의 처지 사이에서 저울질해 봅니다.</p>
+
+<h2 class="sec">실험 1 · 합이냐, 바닥이냐 (사회후생 · 그림 중-3, 연습문제 2·3·5)</h2>
+<p class="lede">선택지마다 네 사람이 받는 몫을 적었습니다. 숫자를 고치면 바로 다시 셉니다. 아래 막대로 두 잣대 사이의 무게를 옮기면, ‘평균’과 ‘가장 작은 몫’을 섞은 점수로 어느 선택지가 뽑히는지 봅니다.</p>
+<div class="btns" role="group" aria-label="예시"><button data-p="ex2" class="on">연습문제 2 (네 사람, 네 선택지)</button><button data-p="ex3">연습문제 3 (세 사람, P·Q·R·S)</button><button data-p="sm">몫 5, 8, 3, 6 하나</button></div>
+<div class="two">
+  <div class="card"><h3>선택지와 몫</h3><p>빨간 이름은 다른 선택지에 견주어 아무도 손해 보지 않고 누군가 이득을 볼 수 있는(파레토 개선의 여지가 남은) 선택지입니다.</p>
+    <table class="opt" id="opt"></table>
+    <label for="w">평등주의 쪽으로 옮긴 무게 w <output id="wo"></output></label><input id="w" type="range" min="0" max="1" step="0.01" value="0">
+    <p>‘최소’는 가장 작은 몫입니다. 점수 = (1 − w) × 평균 + w × 가장 작은 몫. w = 0이면 공리주의(합·평균), w = 1이면 롤스의 최소극대화입니다.</p></div>
+  <div><div class="status" id="st1" aria-live="polite"></div></div>
+</div>
+
+<h2 class="sec">실험 2 · 정류장을 어디에 세울까 (예제 중-2, 연습문제 4)</h2>
+<p class="lede">격자의 점을 누르면 그 자리에 집이 생기거나 없어집니다(집은 2~6채). 길은 가로세로로만 나 있어 거리는 가로 칸수와 세로 칸수의 합입니다. 페이지가 모든 격자점을 따져 효율의 답(거리의 합이 가장 작은 자리, □)과 형평의 답(가장 먼 집의 거리가 가장 작은 자리, ◇)을 찾습니다.</p>
+<div class="btns" role="group" aria-label="정류장 예시"><button data-q="ex" class="on">예제 중-2</button><button data-q="ex4">연습문제 4 (A₄가 (5, 2)로)</button><button data-q="clr">집 모두 지우기</button></div>
+<div class="two">
+  <div class="card"><div class="grid"><svg id="g" role="img" aria-label="격자 위 집과 정류장"></svg></div></div>
+  <div><div class="status" id="st2" aria-live="polite"></div></div>
+</div>
+
+<p class="note">실험 1의 파레토 판정은 같은 사람끼리 견줍니다. 한 선택지가 다른 선택지보다 모든 사람에게 같거나 많고 적어도 한 사람에게 더 많으면, 뒤의 선택지에는 파레토 개선의 여지가 남아 있습니다. 실험 2의 격자는 가로 0~8, 세로 0~5이고, 위에서 아래로 세로 좌표가 커집니다(교재 그림 중-2와 같은 방향). 예시의 숫자는 교재와 같습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PRE={ex2:{who:['A','B','C','D'],o:[['가',[9,9,1,1]],['나',[6,5,4,4]],['다',[7,6,3,2]],['라',[3,3,3,3]]]},
+  ex3:{who:['A','B','C'],o:[['P',[5,3,2]],['Q',[5,4,2]],['R',[3,3,3]],['S',[7,4,1]]]},
+  sm:{who:['A','B','C','D'],o:[['가',[5,8,3,6]]]}};
+let S;
+const f2=x=>(Math.round(x*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2});
+function load(k){S={who:PRE[k].who.slice(),o:PRE[k].o.map(([n,v])=>[n,v.slice()])};document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k));build();calc()}
+function build(){const t=$('opt');t.innerHTML='<tr><th>선택지</th>'+S.who.map(w=>`<th>${w}</th>`).join('')+'<th>합</th><th>최소</th><th>점수</th></tr>'+
+  S.o.map(([n,v],i)=>`<tr data-i="${i}"><td>${n}</td>`+v.map((x,j)=>`<td><input type="number" min="0" max="99" step="1" value="${x}" data-i="${i}" data-j="${j}" aria-label="${n}의 ${S.who[j]} 몫"></td>`).join('')+'<td class="sum"></td><td class="min"></td><td class="sc"></td></tr>').join('');
+  t.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{const v=parseFloat(e.value);S.o[+e.dataset.i][1][+e.dataset.j]=isFinite(v)?Math.max(0,v):0;calc()}))}
+function dom(a,b){return a.every((x,j)=>x>=b[j])&&a.some((x,j)=>x>b[j])}
+function calc(){const w=+$('w').value;$('wo').textContent=w.toFixed(2);
+  const R=S.o.map(([n,v])=>{const s=v.reduce((a,b)=>a+b,0),m=Math.min(...v);return{n,v,s,m,sc:(1-w)*s/v.length+w*m}});
+  const ms=Math.max(...R.map(r=>r.s)),mm=Math.max(...R.map(r=>r.m)),msc=Math.max(...R.map(r=>r.sc));
+  const rows=[...$('opt').querySelectorAll('tr[data-i]')];
+  R.forEach((r,i)=>{r.pd=R.filter((q,k)=>k!==i&&dom(q.v,r.v)).map(q=>q.n);const tr=rows[i];
+    tr.classList.toggle('u',r.s===ms&&R.length>1);tr.classList.toggle('r',r.m===mm&&R.length>1);tr.classList.toggle('p',r.pd.length>0);tr.classList.toggle('w',Math.abs(r.sc-msc)<1e-9&&R.length>1);
+    tr.querySelector('.sum').textContent=f2(r.s);tr.querySelector('.min').textContent=f2(r.m);tr.querySelector('.sc').textContent=f2(r.sc);
+    tr.children[0].innerHTML=r.n+(r.pd.length?`<span class="tag p">파레토 열등</span>`:'')});
+  let t;
+  if(R.length===1){const r=R[0];t=`몫 ${r.v.join(', ')}의 분배를 두고 공리주의는 합 <b>${f2(r.s)}</b>을, 평등주의는 가장 작은 몫 <b>${f2(r.m)}</b>을 봅니다. 같은 분배라도 무엇을 보느냐에 따라 점수가 다릅니다.`}
+  else{const U=R.filter(r=>r.s===ms).map(r=>r.n),Rw=R.filter(r=>r.m===mm).map(r=>r.n),W=R.filter(r=>Math.abs(r.sc-msc)<1e-9).map(r=>r.n);
+    t=`공리주의의 선택(합이 가장 큰 것): <b>${U.join('·')}</b>, 합 ${f2(ms)}. 평등주의의 선택(가장 작은 몫이 가장 큰 것): <b>${Rw.join('·')}</b>, 가장 작은 몫 ${f2(mm)}. `;
+    t+=`지금 무게 w = ${w.toFixed(2)}에서 점수가 가장 높은 선택지: <b>${W.join('·')}</b>. `;
+    const P=R.filter(r=>r.pd.length);if(P.length)t+=P.map(r=>`선택지 ${r.n}: ${r.pd.join('·')}(으)로 바꾸면 아무도 손해 보지 않고 누군가 이득을 보므로(파레토 개선), 어느 잣대로도 굳이 고를 까닭이 없습니다.`).join(' ');
+    const eq=R.filter(r=>r.v.every(x=>x===r.v[0]));if(eq.length&&!Rw.includes(eq[0].n))t+=` 똑같이 나눈 선택지 ${eq[0].n}조차 평등주의의 답이 아닙니다. 평등주의는 모두를 같게 만드는 것이 아니라 가장 작은 몫을 끌어올리는 것이기 때문입니다.`}
+  $('st1').innerHTML=t}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.p)));
+$('w').addEventListener('input',calc);
+load('ex2');
+
+// 실험 2
+const GX=8,GY=5,QP={ex:[[0,2],[1,1],[1,4],[7,2]],ex4:[[0,2],[1,1],[1,4],[5,2]]};
+let H=QP.ex.map(p=>p.slice());
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const sub=['₁','₂','₃','₄','₅','₆'];
+function best(){const all=[];for(let x=0;x<=GX;x++)for(let y=0;y<=GY;y++){const d=H.map(([a,b])=>Math.abs(x-a)+Math.abs(y-b));all.push({x,y,d,s:d.reduce((a,b)=>a+b,0),m:Math.max(...d)})}
+  const ms=Math.min(...all.map(p=>p.s)),mm=Math.min(...all.map(p=>p.m));
+  return{E:all.filter(p=>p.s===ms),Q:all.filter(p=>p.m===mm),ms,mm}}
+function draw(){const el=$('g'),W=el.clientWidth||600,Hh=el.clientHeight||360,pad=30,c=Math.min((W-2*pad)/GX,(Hh-2*pad)/GY),ox=(W-c*GX)/2,oy=(Hh-c*GY)/2,X=x=>ox+x*c,Y=y=>oy+y*c;
+  el.setAttribute('viewBox',`0 0 ${W} ${Hh}`);let s='';
+  for(let x=0;x<=GX;x++)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(GY)}" stroke="${css('--rule')}"/><text x="${X(x)}" y="${Y(0)-10}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${x}</text>`;
+  for(let y=0;y<=GY;y++)s+=`<line x1="${X(0)}" x2="${X(GX)}" y1="${Y(y)}" y2="${Y(y)}" stroke="${css('--rule')}"/><text x="${X(0)-22}" y="${Y(y)+4}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${y}</text>`;
+  let res=null;
+  if(H.length>=2){res=best();
+    res.E.forEach(p=>s+=`<rect x="${X(p.x)-11}" y="${Y(p.y)-11}" width="22" height="22" fill="none" stroke="${css('--blue')}" stroke-width="3"/>`);
+    res.Q.forEach(p=>s+=`<path d="M${X(p.x)} ${Y(p.y)-14}L${X(p.x)+14} ${Y(p.y)}L${X(p.x)} ${Y(p.y)+14}L${X(p.x)-14} ${Y(p.y)}Z" fill="none" stroke="${css('--s1')}" stroke-width="3"/>`)}
+  H.forEach(([a,b],i)=>s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="9" fill="${css('--ink')}"/><text x="${X(a)+12}" y="${Y(b)-10}" font-size="14" fill="${css('--ink')}">A${sub[i]}</text>`);
+  for(let x=0;x<=GX;x++)for(let y=0;y<=GY;y++)s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${c/2.2}" fill="transparent" data-x="${x}" data-y="${y}" style="cursor:pointer"><title>(${x}, ${y})</title></circle>`;
+  el.innerHTML=s;
+  el.querySelectorAll('[data-x]').forEach(n=>n.addEventListener('click',()=>{const x=+n.dataset.x,y=+n.dataset.y,k=H.findIndex(([a,b])=>a===x&&b===y);
+    if(k>=0){H.splice(k,1)}else if(H.length<6){H.push([x,y])}offQ();draw()}));
+  let t;
+  if(!res)t='집을 두 채 이상 놓아 보세요.';
+  else{const pt=p=>`(${p.x}, ${p.y})`;const e=res.E[0],q=res.Q[0];
+    t=`효율의 답 □ ${res.E.map(pt).join(' 또는 ')}: 거리의 합 <b>${res.ms}</b>(집마다 ${e.d.join(', ')}), 가장 먼 집까지 ${e.m}. `;
+    t+=`형평의 답 ◇ ${res.Q.map(pt).join(' 또는 ')}: 가장 먼 집까지 <b>${res.mm}</b>(집마다 ${q.d.join(', ')}), 거리의 합 ${q.s}. `;
+    if(res.E.some(p=>res.Q.some(r=>r.x===p.x&&r.y===p.y)))t+='두 잣대가 같은 자리를 가리킵니다. 이때는 다툴 일이 없습니다.';
+    else t+=`효율을 택하면 가장 먼 집이 ${e.m - res.mm}만큼 더 걷고, 형평을 택하면 마을 전체가 ${q.s - res.ms}만큼 더 걷습니다.`}
+  $('st2').innerHTML=t}
+function offQ(){document.querySelectorAll('[data-q]').forEach(b=>b.classList.remove('on'))}
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.q;H=k==='clr'?[]:QP[k].map(p=>p.slice());offQ();if(k!=='clr')b.classList.add('on');draw()}));
+addEventListener('resize',draw);draw();
+}
+</script>
+<!-- XP-NAV v2: 실험마다 고유 주소(#expN)와 한 실험만 보기(?only=N) -->
+<style>
+.xp-tool{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 8px}
+.xp-tool button,.xp-bar button{min-height:34px;padding:0 12px;font:inherit;font-size:13.5px;border-radius:8px;border:1px solid var(--rule,#d9dee5);background:var(--panel,#f6f7f9);color:var(--navy,#1F4E79);cursor:pointer}
+.xp-tool button:hover,.xp-bar button:hover{border-color:var(--navy,#1F4E79)}
+.xp-tool button:focus-visible,.xp-bar button:focus-visible{outline:3px solid var(--blue,#2E74B5);outline-offset:2px}
+.xp-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;padding:8px 10px;border:1px solid var(--rule,#d9dee5);border-radius:10px;background:var(--panel,#f6f7f9);font-size:14px}
+.xp-bar>*{margin-top:0!important;margin-bottom:0!important}.xp-bar b{display:inline;align-self:center;color:var(--navy,#1F4E79);margin-right:auto}
+.xp-hide{display:none!important}
+@media print{.xp-tool,.xp-bar{display:none!important}}
+</style>
+<script>
+(()=>{
+  const main=document.querySelector('main');if(!main)return;
+  const secs=[...main.children].filter(e=>e.matches('section.exp')&&e.querySelector('h2'));
+  let hs,segs;
+  if(secs.length>1){hs=secs.map(x=>x.querySelector('h2'));segs=secs.map(x=>[x])}
+  else{hs=[...main.children].filter(e=>e.matches('h2.sec'));segs=hs.map(h=>{const els=[h];let n=h.nextElementSibling;while(n&&!n.matches('h2.sec,p.note,.xlink')){els.push(n);n=n.nextElementSibling}return els})}
+  if(hs.length<2)return;
+  const name=h=>h.textContent.replace(/\s*\(.*?\)\s*$/,'').trim();
+  const rest=[...main.children].filter(e=>!e.matches('h1')&&!e.hasAttribute('data-keep')&&!segs.some(s=>s.includes(e)));
+  let cur=0;
+  const bar=document.createElement('div');bar.className='xp-bar xp-hide';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','실험 이동');
+  main.querySelector('h1').after(bar);
+  const setURL=k=>{try{const u=new URL(location.href);if(k){u.searchParams.set('only',k);u.hash=''}else{u.searchParams.delete('only');u.hash=''}history.replaceState(null,'',u)}catch(e){}};
+  function show(k,push){cur=k;
+    segs.forEach((s,i)=>s.forEach(e=>e.classList.toggle('xp-hide',!!k&&i!==k-1)));
+    rest.forEach(e=>e.classList.toggle('xp-hide',!!k));
+    hs.forEach(h=>{const t=h.nextElementSibling;if(t&&t.classList.contains('xp-tool'))t.classList.toggle('xp-hide',!!k)});
+    bar.classList.toggle('xp-hide',!k);
+    if(k){bar.innerHTML=`<b>${k} / ${hs.length}</b>`+(k>1?`<button type="button" data-g="${k-1}">← 이전</button>`:'')+(k<hs.length?`<button type="button" data-g="${k+1}">다음 →</button>`:'')+`<button type="button" data-g="0">모든 실험 보기</button>`;
+      bar.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.g,true)))}
+    if(push)setURL(k);
+    window.dispatchEvent(new Event('resize'));
+    if(k)window.scrollTo(0,0);
+  }
+  hs.forEach((h,i)=>{h.id='exp'+(i+1);const t=document.createElement('div');t.className='xp-tool';
+    t.innerHTML=`<button type="button" aria-label="${name(h)}만 보기">이 실험만 보기</button>`;
+    t.querySelector('button').addEventListener('click',()=>show(i+1,true));
+    h.after(t);if(segs[i][0]===h)segs[i].splice(1,0,t)});
+  let k=0;try{k=parseInt(new URLSearchParams(location.search).get('only'))||0}catch(e){}
+  if(k>=1&&k<=hs.length)show(k,false);
+  else{const m=(location.hash||'').match(/^#exp(\d+)$/);if(m){const h=document.getElementById('exp'+m[1]);if(h)setTimeout(()=>h.scrollIntoView(),0)}}
+})();
+</script>
+</body>
+</html>
