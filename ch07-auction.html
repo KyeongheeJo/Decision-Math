@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>값을 매겨 파는 법</title>
+<title>7장 값을 매겨 파는 법: 경매의 수학 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -59,11 +59,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
-<h1>값을 매겨 파는 법</h1>
-<p class="lede">『선택의 수학』 7장의 실험대입니다. 같은 사람들이 같은 값을 매겨도 경매 규칙에 따라 누가 얼마를 내는지가 어떻게 달라지는지, 둘째가격 경매에서는 왜 정직이 최선인지, 그리고 이기고도 손해 보는 승자의 저주를 직접 확인합니다.</p>
+<h1>7장 · 값을 매겨 파는 법: 경매의 수학</h1>
+<p class="lede">『선택과 의사결정의 수학』 7장의 실험대입니다. 같은 사람들이 같은 값을 매겨도 경매 규칙에 따라 누가 얼마를 내는지가 어떻게 달라지는지, 둘째가격 경매에서는 왜 정직이 최선인지, 그리고 이기고도 손해 보는 승자의 저주를 직접 확인합니다.</p>
 
-<h2 class="sec">실험 1 · 네 가지 경매 (그림 16)</h2>
-<p class="lede">세 사람이 물건에 매긴 진짜 가치를 정하고, 경매 방식을 골라 시작해 보세요. 기본값은 책의 예(A 10만, B 15만, C 20만 원)입니다. 여기서는 모두 자기 가치를 그대로 부르거나 그 값에서 손을 뗀다고 둡니다.</p>
+<h2 class="sec">실험 1 · 네 가지 경매 (7.1절 · 예제 7-1, 그림 7-1, 연습문제 4)</h2>
+<p class="lede">세 사람이 물건에 매긴 진짜 가치를 정하고, 경매 방식을 골라 시작해 보세요. 기본값은 예제 7-1의 값(A 10만, B 15만, C 20만 원)입니다. 여기서는 모두 자기 가치를 그대로 부르거나 그 값에서 손을 뗀다고 둡니다.</p>
 <div class="two">
   <div class="card">
     <div class="pres" id="rules"><button data-r="en">영국식 (올려 부르기)</button><button data-r="nl">네덜란드식 (내려 부르기)</button><button data-r="fp">최고가 봉인 입찰</button><button data-r="sp">둘째가격 봉인 입찰</button></div>
@@ -79,7 +79,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 2 · 둘째 값을 내라, 정직이 최선이 되는 규칙 (표 6)</h2>
+<h2 class="sec">실험 2 · 둘째 값을 내라, 정직이 최선이 되는 규칙 (7.2절 · 예제 7-2, 그림 7-2, 연습문제 3)</h2>
 <p class="lede">내 진짜 가치를 정하고, 진짜 가치대로·낮춰서·높여서 부를 때를 견줍니다. 오른쪽은 경쟁자들이 부르는 값이 매번 다를 때, 내 입찰에 따라 평균 이득이 어떻게 달라지는지 그린 것입니다.</p>
 <div class="two">
   <div class="card">
@@ -98,7 +98,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 3 · 이기고도 손해 보는 저주 (그림 17)</h2>
+<h2 class="sec">실험 3 · 이기고도 손해 보는 저주 (7.3절 · 예제 7-3, 그림 7-3, 연습문제 6·7)</h2>
 <p class="lede">진짜 가치가 100인 물건을 두고 입찰자들이 저마다 가치를 어림합니다. 어림값은 100 둘레에 흩어지고, 가장 높이 어림한 사람이 자기 입찰가를 내고 가져갑니다. 경매를 한 번 열어 보고, 천 번 되풀이해 보세요.</p>
 <div class="two">
   <div class="card">
@@ -120,7 +120,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 
 <p class="note">실험 1: 영국식은 1만 원씩 올려 부르고, 네덜란드식은 30만 원에서 1만 원씩 내려 부릅니다. 각자 자기 가치를 넘는 값에서는 손을 떼고(영국식), 자기 가치까지 내려오면 사겠다고 외친다(네덜란드식)고 두었습니다. 실제 네덜란드식에서는 더 기다렸다가 외치려는 눈치 싸움이 벌어집니다.<br>
-실험 2: 표의 오른쪽 두 열은 남의 최고가가 내 가치보다 10만 원 낮을 때와 높을 때이고(책의 표 6은 가치 100만, 남의 최고가 90만과 110만, 낮춰서 80만, 높여서 120만), 맨 앞 열은 남의 최고가가 30만 원 낮은 경우를 덧붙인 것입니다. 오른쪽 곡선은 경쟁자들의 가치가 0~200만 원에 고르게 흩어져 있다는 실험용 가정에서 계산한 것입니다. 둘째가격에서는 경쟁자들이 자기 가치를 그대로 부르고, 최고가에서는 그 방식의 균형 전략대로 자기 가치의 (경쟁자 수)/(전체 인원)만큼을 부릅니다.<br>
+실험 2: 표의 오른쪽 두 열은 남의 최고가가 내 가치보다 10만 원 낮을 때와 높을 때이고(예제 7-2와 같은 생각을 100만 원 단위로 해 본 것입니다. 예제 7-2는 가치 20만, 남의 최고가 18만과 23만, 낮춰서 15만, 높여서 25만), 맨 앞 열은 남의 최고가가 30만 원 낮은 경우를 덧붙인 것입니다. 오른쪽 곡선은 경쟁자들의 가치가 0~200만 원에 고르게 흩어져 있다는 실험용 가정에서 계산한 것입니다. 둘째가격에서는 경쟁자들이 자기 가치를 그대로 부르고, 최고가에서는 그 방식의 균형 전략대로 자기 가치의 (경쟁자 수)/(전체 인원)만큼을 부릅니다.<br>
 실험 3: 어림값은 진짜 가치 100에 정규분포 오차를 더해 만들었습니다(실험용 자료). 낙찰자는 자기 입찰가(어림값 − 깎는 몫)를 냅니다.</p>
 </main>
 <script>

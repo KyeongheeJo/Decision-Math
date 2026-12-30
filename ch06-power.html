@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>표의 무게가 곧 권력일까</title>
+<title>6장 권력을 재다: 가중치 투표 · 선택과 의사결정의 수학</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -58,15 +58,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </style>
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
-<main class="band">
-<h1>표의 무게가 곧 권력일까</h1>
-<p class="lede">『선택의 수학』 6장의 실험대입니다. 투표자마다 표의 무게가 다른 가중치 투표에서, 무게와 정족수를 바꾸면 실제 권력이 어떻게 나뉘는지 두 가지 잣대(반자프, 섀플리–슈빅)로 바로 다시 셉니다.</p>
+<main class="band" data-single>
+<h1>6장 · 권력을 재다: 가중치 투표</h1>
+<p class="lede">『선택과 의사결정의 수학』 6장의 실험대입니다. 투표자마다 표의 무게가 다른 가중치 투표에서, 무게와 정족수를 바꾸면 실제 권력이 어떻게 나뉘는지 두 가지 잣대(반자프, 섀플리–슈빅)로 바로 다시 셉니다.</p>
 
 <div class="btns" role="group" aria-label="예시">
-  <button data-p="a" class="on">[3: 2, 1, 1] (표 3, 4)</button>
-  <button data-p="b">[5: 3, 2, 1] 더미 (표 5)</button>
+  <button data-p="a" class="on">[3: 2, 1, 1] (예제 6-1·6-2)</button>
+  <button data-p="b">[5: 3, 2, 1] 더미 (예제 6-3)</button>
   <button data-p="eec">1958년 유럽경제공동체</button>
   <button data-p="dict">독재자가 있을 때</button>
+  <button data-p="sh">지분 49·48·3% (연습문제 2)</button>
 </div>
 
 <div class="two">
@@ -93,7 +94,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <p class="lede" id="sslede"></p>
 <div class="card" style="margin-top:12px"><div class="scroll"><table class="tbl" id="ss"></table></div></div>
 
-<p class="note">반자프 권력 지수 = 그 사람이 결정적인 횟수 ÷ 모든 사람의 결정적 횟수의 합. 섀플리–슈빅 권력 지수 = 그 사람이 중추가 되는 합류 순서의 수 ÷ 모든 합류 순서의 수(n!). 두 지수 모두 페이지가 모든 연합과 모든 순서를 직접 세어 계산합니다(투표자 7명까지). 1958년 유럽경제공동체 각료이사회의 무게와 정족수는 책(미주 24)을 따랐습니다.<br>
+<p class="note">반자프 권력 지수 = 그 사람이 결정적인 횟수 ÷ 모든 사람의 결정적 횟수의 합. 섀플리–슈빅 권력 지수 = 그 사람이 중추가 되는 합류 순서의 수 ÷ 모든 합류 순서의 수(n!). 두 지수 모두 페이지가 모든 연합과 모든 순서를 직접 세어 계산합니다(투표자 7명까지). 1958년 유럽경제공동체 각료이사회의 무게와 정족수는 교재 6.4절의 읽을거리와 같습니다.<br>
 정족수가 전체 표의 절반 이하이면, 서로 겹치지 않는 두 연합이 동시에 이길 수 있어 제도로서 모순이 생깁니다. 이때는 경고를 띄웁니다.</p>
 </main>
 
@@ -101,7 +102,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 {
 const $=id=>document.getElementById(id);
 const PRE={a:{q:3,P:[['A',2],['B',1],['C',1]]},b:{q:5,P:[['A',3],['B',2],['C',1]]},
-  eec:{q:12,P:[['프랑스',4],['독일',4],['이탈리아',4],['벨기에',2],['네덜란드',2],['룩셈부르크',1]]},dict:{q:4,P:[['A',4],['B',1],['C',1],['D',1]]}};
+  eec:{q:12,P:[['프랑스',4],['독일',4],['이탈리아',4],['벨기에',2],['네덜란드',2],['룩셈부르크',1]]},dict:{q:4,P:[['A',4],['B',1],['C',1],['D',1]]},
+  sh:{q:51,P:[['A',49],['B',48],['C',3]]}};
 let G={q:3,P:[]};
 function load(k){G={q:PRE[k].q,P:PRE[k].P.map(p=>p.slice())};document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k));render()}
 const W=()=>G.P.reduce((a,p)=>a+p[1],0);
@@ -134,14 +136,14 @@ function render(){const n=G.P.length,Wt=W();G.q=Math.max(1,Math.min(Wt,G.q));
   const rows=R.win.map(x=>`<tr><td>{${names.filter((_,i)=>x.m>>i&1).join(', ')}}</td><td>${x.s}</td>${x.c.map(c=>`<td>${c===2?'<span class="ck">✓</span>':c===1?'<span class="ci">○</span>':''}</td>`).join('')}</tr>`).join('');
   $('bz').innerHTML=head+rows+`<tr class="sum"><td>결정적 횟수</td><td></td>${R.crit.map(c=>`<td>${c}</td>`).join('')}</tr><tr class="sum"><td>반자프 권력 지수</td><td></td>${R.bz.map(v=>`<td>${pct(v)}</td>`).join('')}</tr>`;
   // Shapley table
-  if(n<=4){$('sslede').textContent=`가능한 합류 순서 ${R.tot}가지를 모두 늘어놓았습니다. 누적 표가 처음으로 정족수 ${G.q}를 채우게 한 사람이 그 순서의 ‘중추’입니다.`;
+  if(n<=4){$('sslede').textContent=`가능한 합류 순서 ${R.tot}가지를 모두 늘어놓았습니다. 누적 표가 처음으로 정족수 ${G.q}${'을을를을를를을을을를'[G.q%10]} 채우게 한 사람이 그 순서의 ‘중추’입니다.`;
     $('ss').innerHTML='<tr><th>합류 순서</th><th>누적 표</th><th>중추</th></tr>'+R.orders.map(o=>{let s=0;const cum=o.o.map(i=>s+=G.P[i][1]);return`<tr><td>${o.o.map(i=>names[i]).join(' → ')}</td><td>${cum.map(c=>c>=G.q?`<b>${c}</b>`:c).join(' → ')}</td><td>${o.pv>=0?names[o.pv]:'—'}</td></tr>`}).join('')+
       `<tr class="sum"><td>중추 횟수</td><td colspan="2">${names.map((nm,i)=>`${nm} ${R.piv[i]}번`).join(' · ')}</td></tr><tr class="sum"><td>섀플리–슈빅 권력 지수</td><td colspan="2">${names.map((nm,i)=>`${nm} ${pct(R.ss[i])}`).join(' · ')}</td></tr>`}
   else{$('sslede').textContent=`투표자가 ${n}명이면 합류 순서가 ${R.tot.toLocaleString()}가지라 표로 늘어놓지 않고, 사람마다 중추가 된 횟수만 셉니다.`;
     $('ss').innerHTML='<tr><th>투표자</th><th>중추가 된 순서의 수</th><th>섀플리–슈빅 권력 지수</th></tr>'+G.P.map(([nm],i)=>`<tr><td>${nm}</td><td>${R.piv[i].toLocaleString()} / ${R.tot.toLocaleString()}</td><td>${pct(R.ss[i])}</td></tr>`).join('')}
   // status
   const dum=names.filter((_,i)=>R.crit[i]===0),dic=names.filter((_,i)=>G.P[i][1]>=G.q&&Wt-G.P[i][1]<G.q),veto=names.filter((_,i)=>Wt-G.P[i][1]<G.q&&G.P[i][1]<G.q);
-  let t='';if(G.q*2<=Wt)t+=`⚠ 정족수 ${G.q}가 전체 ${Wt}표의 절반 이하라, 서로 다른 두 연합이 동시에 이길 수 있습니다. 정족수를 올려 보세요. `;
+  let t='';if(G.q*2<=Wt)t+=`⚠ 정족수 ${G.q}${'이이가이가가이이이가'[G.q%10]} 전체 ${Wt}표의 절반 이하라, 서로 다른 두 연합이 동시에 이길 수 있습니다. 정족수를 올려 보세요. `;
   if(dic.length)t+=`${jo(lst(dic),'은','는')} 혼자서 정족수를 채우는 독재자입니다. 권력 100%, 나머지는 모두 권력이 0입니다. `;
   else{if(dum.length)t+=`${jo(lst(dum),'은','는')} 표를 가졌는데도 어떤 승리 연합에서도 결정적이지 않은 더미입니다(권력 0%). `;
     if(veto.length)t+=veto.length===1?`${jo(veto[0],'이','가')} 빠지면 어떤 연합도 정족수를 채우지 못합니다. 혼자서는 통과시킬 수 없지만 무엇이든 막을 수 있는 거부권자입니다. `:`${jo(lst(veto),'은','는')} 저마다 거부권자입니다. 누구 하나라도 빠지면 어떤 연합도 정족수를 채우지 못합니다. `;
@@ -169,7 +171,7 @@ load('a');
 </style>
 <script>
 (()=>{
-  const main=document.querySelector('main');if(!main)return;
+  const main=document.querySelector('main');if(!main||main.hasAttribute('data-single'))return;
   const secs=[...main.children].filter(e=>e.matches('section.exp')&&e.querySelector('h2'));
   let hs,segs;
   if(secs.length>1){hs=secs.map(x=>x.querySelector('h2'));segs=secs.map(x=>[x])}
